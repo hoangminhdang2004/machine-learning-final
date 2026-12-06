@@ -1,0 +1,95 @@
+\section{CƠ SỞ LÝ THUYẾT}
+
+\subsection{Tổng quan về học máy}
+
+Học có giám sát ước lượng quan hệ giữa đầu vào và mục tiêu từ các cặp quan sát đã biết. Phân loại dự đoán một trong các nhãn rời rạc, còn hồi quy xấp xỉ một đại lượng số. Học không giám sát tìm cấu trúc trong phân bố đầu vào mà không sử dụng nhãn để ước lượng tham số \cite{isl}. Ba cách đặt bài toán này dẫn tới ba tiêu chuẩn đánh giá khác nhau: độ khớp nhãn, sai số xấp xỉ và mức cô kết hoặc đồng thuận của cụm.
+
+\subsection{Các phương pháp tiền xử lý dữ liệu}
+
+Loại bản sao hoàn toàn trước khi chia tập giảm khả năng hai bản của một quan sát xuất hiện ở hai phía huấn luyện và xác thực. Mã hóa one-hot tạo một cột chỉ báo cho mỗi hạng mục đã quan sát trên tập huấn luyện, qua đó tránh áp đặt thứ tự số tùy ý cho thuộc tính danh nghĩa. Chuẩn hóa dùng trung bình và độ lệch chuẩn trên phần huấn luyện, ký hiệu lần lượt là $\mu_j$ và $\sigma_j$, để biến đổi biến số $x_j$.
+
+\[
+z_j=\frac{x_j-\mu_j}{\sigma_j}
+\]
+
+Phép chia phân tầng giữ tỷ lệ lớp gần phân bố ban đầu. Nếu các tham số mã hóa, chuẩn hóa hoặc giảm chiều được ước lượng từ toàn bộ dữ liệu thì thông tin của tập đánh giá đã ảnh hưởng đến biểu diễn. Đặt các phép biến đổi trong chuỗi xử lý của mô hình cho phép ước lượng lại từ phần huấn luyện của từng nếp gấp \cite{sk}.
+
+\subsection{Các phương pháp giảm chiều dữ liệu}
+
+Phân tích thành phần chính (Principal Component Analysis – PCA) chọn các hướng trực giao có phương sai hình chiếu lớn. Với ma trận hiệp phương sai $S$ của đầu vào đã được định tâm, véc-tơ đơn vị $v$ đầu tiên cực đại hóa $v^\top S v$. Các hướng tiếp theo trực giao với những hướng đã chọn; tỷ lệ phương sai tích lũy là tổng các trị riêng giữ lại chia cho tổng mọi trị riêng \cite{isl}\cite{pca}.
+
+\[
+\max_{\lVert v\rVert_2=1}v^\top S v,\qquad Q_m=\frac{\sum_{j=1}^{m}\lambda_j}{\sum_{j=1}^{p}\lambda_j}
+\]
+
+Phân tích phân biệt tuyến tính (Linear Discriminant Analysis – LDA) dùng nhãn để tìm hướng làm nổi bật độ phân tán giữa lớp so với độ phân tán trong lớp. Với các ma trận phân tán $S_B$ và $S_W$, tiêu chí theo một hướng là tỷ số Fisher, xét trên những hướng có mẫu số dương.
+
+\[
+J(v)=\frac{v^\top S_B v}{v^\top S_W v}
+\]
+
+LDA ưu tiên phân tách lớp và có tối đa $C-1$ hướng khi có $C$ lớp, vì độ lệch của các trung tâm lớp so với trung tâm chung phụ thuộc tuyến tính. PCA tận dụng được dữ liệu không nhãn và kiểm soát lượng biến thiên giữ lại. Hướng có phương sai lớn trong PCA có thể kém hữu ích cho ranh giới lớp. LDA có thể bỏ qua biến thiên trong lớp có ích cho những bài toán khác và chỉ mô tả được phép chiếu tuyến tính \cite{isl}\cite{sk}.
+
+\subsection{Các thuật toán phân cụm}
+
+K-Means phân mỗi điểm $x_i$ về tâm gần nhất và tối thiểu hóa tổng bình phương khoảng cách trong cụm. Quá trình luân phiên gán điểm và cập nhật tâm có thể kết thúc ở cực tiểu cục bộ. Phương pháp phù hợp hơn khi nhóm tương đối gọn trong không gian Euclid.
+
+\[
+\min_{\{C_j,\mu_j\}}\sum_{j=1}^{K}\sum_{x_i\in C_j}\lVert x_i-\mu_j\rVert_2^2
+\]
+
+Mô hình hỗn hợp Gaussian (Gaussian Mixture Model – GMM) biểu diễn mật độ bằng tổng có trọng số của $K$ phân phối chuẩn. Thuật toán kỳ vọng–cực đại luân phiên ước lượng xác suất thành viên và cập nhật tham số để tăng hợp lý. Sau khi học, nhóm có xác suất thành viên cao nhất được chọn. Hiệp phương sai đường chéo giảm số tham số nhưng giới hạn khả năng biểu diễn tương quan giữa các chiều trong một thành phần \cite{isl}\cite{sk}.
+
+\[
+p(x)=\sum_{j=1}^{K}\pi_j\mathcal{N}(x\mid\mu_j,\Sigma_j),\qquad \sum_{j=1}^{K}\pi_j=1
+\]
+
+\subsection{Các thuật toán phân loại}
+
+Láng giềng gần nhất (K-Nearest Neighbors – KNN) gán nhãn dựa trên phiếu của các mẫu gần truy vấn. Phiếu đều cho mọi láng giềng ảnh hưởng như nhau; phiếu theo khoảng cách tăng ảnh hưởng của các điểm gần hơn. K nhỏ thích ứng mạnh với cấu trúc địa phương nhưng nhạy với từng điểm. Với hồi quy logistic đa lớp, các điểm tuyến tính được chuẩn hóa bằng hàm softmax; huấn luyện giảm mất mát logarit âm với điều chuẩn L2. Trong cấu hình thực nghiệm, C nhỏ tương ứng mức điều chuẩn mạnh hơn \cite{isl}\cite{sk}.
+
+\[
+p(y=c\mid x)=\frac{\exp(w_c^\top x+b_c)}{\sum_{j=1}^{C}\exp(w_j^\top x+b_j)}
+\]
+
+Máy vector hỗ trợ (Support Vector Machine – SVM) chọn biên phân cách và cân bằng giữa độ rộng biên với sai số huấn luyện. C điều khiển hình phạt sai số; C cao có thể tạo biên ít chấp nhận vi phạm hơn. Kernel hàm cơ sở xuyên tâm (Radial Basis Function – RBF) cho phép biên phi tuyến; gamma lớn làm tương tác suy giảm nhanh hơn theo khoảng cách \cite{svm}\cite{svc}.
+
+\[
+K(x,x')=\exp\!\left(-\gamma\lVert x-x'\rVert_2^2\right)
+\]
+
+Với dữ liệu đa lớp, SVC xây dựng các bộ phân loại theo từng cặp lớp. Cách trình bày điểm một-đối-còn-lại (One-vs-Rest – OVR) tổng hợp kết quả từ các cặp thành một cột cho mỗi lớp. Ý nghĩa của điểm OVR được dùng riêng trong bài toán hồi quy \cite{svc}.
+
+\subsection{Các thuật toán hồi quy}
+
+Hồi quy tuyến tính tìm hệ số sao cho tổng bình phương sai số giữa mục tiêu và dự đoán nhỏ nhất. Mô hình dễ diễn giải về dạng hàm nhưng có năng lực hạn chế với mục tiêu phi tuyến. Hồi quy KNN dự đoán bằng trung bình các mục tiêu của láng giềng, có thể dùng trọng số theo khoảng cách. Mô hình thích ứng với biến thiên địa phương nhưng phụ thuộc vào thang đo và biểu diễn khoảng cách \cite{isl}\cite{sk}.
+
+\[
+\begin{aligned}\hat{\beta}&=\operatorname*{arg\,min}_{\beta}\sum_{i=1}^{n}(y_i-\beta_0-x_i^\top\beta_{1:p})^2\\ \hat{y}_{\mathrm{KNN}}(x)&=\frac{\sum_{i\in N_k(x)}w_i y_i}{\sum_{i\in N_k(x)}w_i}\end{aligned}
+\]
+
+\subsection{Các chỉ số đánh giá}
+
+Ma trận nhầm lẫn đếm số dự đoán theo cặp nhãn thật và nhãn dự đoán, với hàng là nhãn thật. Accuracy là tỷ lệ dự đoán đúng. Với lớp $c$, $TP_c$, $FP_c$ và $FN_c$ lần lượt là số dương tính đúng, dương tính sai và âm tính sai khi xét riêng lớp đó. Precision đo độ đúng trong các lượt dự đoán lớp $c$; Recall đo tỷ lệ tìm đúng trong các mẫu thuộc lớp. Các chỉ số Macro lấy trung bình đều qua các lớp; Weighted F1 dùng số mẫu thật $n_c$ làm trọng số \cite{sk}.
+
+\[
+\begin{aligned}\mathrm{Accuracy}&=\frac{\sum_c TP_c}{n},\quad P_c=\frac{TP_c}{TP_c+FP_c},\quad R_c=\frac{TP_c}{TP_c+FN_c}\\ F_{1,c}&=\frac{2P_cR_c}{P_c+R_c},\quad F_{1,\mathrm{macro}}=\frac{1}{C}\sum_c F_{1,c},\quad F_{1,\mathrm{weighted}}=\frac{1}{n}\sum_c n_c F_{1,c}\end{aligned}
+\]
+
+Silhouette so sánh khoảng cách trung bình $a_i$ tới các điểm cùng cụm với khoảng cách trung bình nhỏ nhất $b_i$ tới một cụm khác. Davies–Bouldin (DB) so sánh độ phân tán $s_j$ trong cụm với khoảng cách tâm $d_{jk}$. Calinski–Harabasz (CH) dùng tỷ số giữa vết của ma trận phân tán giữa cụm $B$ và trong cụm $W$, đã hiệu chỉnh theo số mẫu $n$ và số cụm $K$. Silhouette và CH được ưu tiên khi cao hơn, còn DB khi thấp hơn, trong những so sánh dùng chung dữ liệu và biểu diễn \cite{sk}.
+
+\[
+\begin{aligned}\mathrm{Silhouette}&=\frac{1}{n}\sum_i\frac{b_i-a_i}{\max(a_i,b_i)}\\ \mathrm{DB}&=\frac{1}{K}\sum_{j=1}^{K}\max_{k\ne j}\frac{s_j+s_k}{d_{jk}},\quad \mathrm{CH}=\frac{\operatorname{tr}(B)/(K-1)}{\operatorname{tr}(W)/(n-K)}\end{aligned}
+\]
+
+Chỉ số Rand hiệu chỉnh (Adjusted Rand Index – ARI) so sánh sự đồng thuận theo cặp và hiệu chỉnh mức kỳ vọng ngẫu nhiên. Thông tin tương hỗ chuẩn hóa (Normalized Mutual Information – NMI) chia thông tin tương hỗ $I(U,V)$ giữa hai phân hoạch cho trung bình entropy của chúng trong thiết lập sử dụng ở đây. Hai chỉ số không phụ thuộc cách đặt tên cụm \cite{sk}.
+
+\[
+\mathrm{ARI}=\frac{\mathrm{RI}-\mathbb{E}[\mathrm{RI}]}{1-\mathbb{E}[\mathrm{RI}]},\qquad \mathrm{NMI}=\frac{2I(U,V)}{H(U)+H(V)}
+\]
+
+Đối với hồi quy, sai số tuyệt đối trung bình (MAE) và căn sai số bình phương trung bình (RMSE) cùng đơn vị với mục tiêu. RMSE chịu ảnh hưởng mạnh hơn bởi sai số lớn. Hệ số xác định $R^2$ lấy sai số của mô hình so với mức tham chiếu dự đoán bằng trung bình của mục tiêu đánh giá. Giá trị âm có thể xuất hiện khi sai số lớn hơn tham chiếu đó \cite{sk}.
+
+\[
+\begin{aligned}\mathrm{MAE}&=\frac{1}{n}\sum_i |y_i-\hat y_i|,\quad \mathrm{RMSE}=\sqrt{\frac{1}{n}\sum_i(y_i-\hat y_i)^2}\\ R^2&=1-\frac{\sum_i(y_i-\hat y_i)^2}{\sum_i(y_i-\bar y)^2}\end{aligned}
+\]

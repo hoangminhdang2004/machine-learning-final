@@ -1,0 +1,19 @@
+\section{THẢO LUẬN VÀ GIỚI HẠN NGHIÊN CỨU}
+
+\subsection{Tổng hợp bằng chứng thực nghiệm}
+
+Các thí nghiệm phân biệt ba mục tiêu: giữ phương sai, phân tách nhãn và tìm cấu trúc cụm. LDA hỗ trợ KNN trong khi SVM và logistic có kết quả tốt hơn trên không gian gốc. Các chỉ số phân cụm thấp cho thấy cấu trúc trong đặc trưng hỗn hợp chỉ tương ứng hạn chế với nhãn dựa trên BMI.
+
+\subsection{Tính đại diện của dữ liệu và ý nghĩa của nhãn}
+
+Khoảng 77\% dòng được tổng hợp trước khi dự án chia dữ liệu \cite{uci}. Một dòng tổng hợp có thể gần mẫu gốc dùng để tạo nó; chia ngẫu nhiên theo dòng và loại bản sao tuyệt đối chưa bảo đảm tách được các nhóm có liên hệ. Nguồn khảo sát trực tuyến và phạm vi địa lý giới hạn cho việc suy rộng. Tập phát hành không có chỉ báo nguồn từng dòng để tính riêng hiệu năng trên các mẫu quan sát thật. Kết quả cao của mô hình có chiều cao và cân nặng cần được đọc cùng cơ chế hình thành nhãn từ BMI và mức giảm trong thí nghiệm loại bỏ hai biến. Các dữ kiện này chưa xác lập được hiệu năng trên dân số độc lập, cũng chưa tạo cơ sở cho ứng dụng chẩn đoán.
+
+\subsection{Giới hạn của đánh giá và bài toán hồi quy}
+
+Siêu tham số của từng cấu hình phân loại được chọn trong CV trên tập huấn luyện. Tuy nhiên, danh hiệu dẫn đầu được xác định từ điểm xác thực của 27 cấu hình. Giá trị cao nhất vì thế có thể lạc quan nếu dùng để dự báo hiệu năng sau lựa chọn, nhất là khi các tỷ lệ dùng các tập xác thực khác nhau. Dự án chưa có tập kiểm thử độc lập cho cấu hình đã chọn. Phép loại bỏ đặc trưng dùng lại tập xác thực của đối chứng, giúp so sánh ghép cặp đúng phạm vi nhưng không tạo thêm bằng chứng ngoại suy.
+
+Trong bài toán hồi quy, kích thước PCA của SVM tạo điểm được tính từ số cột quan sát trên toàn bộ 751 dòng trước CV nội bộ. Bước đó có thể nhìn trước sự xuất hiện của hạng mục ở phần chấm điểm trong CV, dù tập xác thực ngoài không được dùng. Kiểm toán riêng ba phần huấn luyện của các nếp gấp đều thu được 30 cột, tương ứng cùng 10 thành phần PCA theo quy tắc một phần ba. Kết quả xác minh giảm lo ngại về tác động thực tế của quyết định này nhưng không thay thế việc chọn kích thước hoàn toàn trong từng nếp gấp. Ngoài ra, mục tiêu hồi quy được sinh từ SVM và cùng họ đầu vào, nên R² cao mô tả độ trung thực với mô hình tạo điểm.
+
+\subsection{Kiểm toán khả năng tái lập}
+
+Kiểm toán đã chạy lại mã sáu notebook trong thư mục tạm. Toàn bộ 17 bảng CSV gốc khớp trong dung sai số học, với ngưỡng tuyệt đối $10^{-10}$ và tương đối $10^{-7}$. Mười ba PNG gốc tái tạo khớp từng pixel. Hàm băm SHA-256 xác nhận dữ liệu gốc và các đầu ra hiện có được bảo toàn. Các đầu ra của thí nghiệm loại bỏ hai biến cũng giống nhau từng byte qua hai lượt chạy kiểm tra. Khả năng tái lập này xác nhận quy trình trên môi trường và tập dữ liệu đã nêu; độ ổn định khi thay quần thể hoặc thiết kế đánh giá cần được kiểm tra riêng.

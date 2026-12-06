@@ -1,0 +1,5 @@
+model,representation,features,parameters,mae,rmse,r_squared
+KNN Regressor,PCA,10,"k=7, weights=distance",0.13906298624154892,0.4233570781177165,0.9684962789070427
+KNN Regressor,Gốc,31,"k=7, weights=distance",0.15396955111225663,0.4646589899002859,0.9620495533472286
+Linear Regression,Gốc,31,fit_intercept=True,1.0197452088618801,1.1985232355519675,0.7475117805346794
+Linear Regression,PCA,10,fit_intercept=True,1.0391173697779146,1.2166296828874659,0.7398253256351939

@@ -1,0 +1,145 @@
+\section{THỰC NGHIỆM PHÂN LOẠI}
+
+\subsection{Thiết kế thực nghiệm}
+
+Ba thuật toán, ba biểu diễn và ba tỷ lệ tạo 27 cấu hình. Bảng~\ref{tab:grid} ghi lưới siêu tham số dùng trong CV nội bộ. Biểu diễn gốc giữ 31 cột ở các lần huấn luyện ngoài; PCA dùng ngưỡng 90\% phương sai và LDA dùng hướng phân biệt lớp. Accuracy, Macro Precision, Macro Recall, Macro F1 và Weighted F1 được tính đồng nhất trên các tập. Macro F1 là tiêu chí xếp hạng chính, sau đó xét Accuracy khi đồng điểm.
+
+\begin{table}[!htbp]
+\centering
+\caption{Lưới siêu tham số cho kiểm định chéo phân loại}
+\label{tab:grid}
+\reporttablesize
+\begin{tabular}{>{\raggedright\arraybackslash}p{\dimexpr 0.31\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.69\linewidth-2\tabcolsep\relax}}
+\toprule
+\textbf{Mô hình} & \textbf{Giá trị ứng viên} \\
+\midrule
+KNN & Số láng giềng 3, 7, 15; trọng số đều hoặc theo khoảng cách \\
+Hồi quy logistic & C = 0,1; 1; 10 \\
+SVM RBF & C = 1; 10; 30. Gamma theo scale hoặc bằng 0,1 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Kết quả K-Nearest Neighbors}
+
+Trong cả ba tỷ lệ, LDA đem lại Macro F1 xác thực cao nhất cho KNN. KNN–LDA tại 80:20 đạt 0,9318, trong khi KNN gốc và KNN–PCA ở cùng tỷ lệ lần lượt đạt 0,8310 và 0,8089. Kết quả phù hợp với nhận định rằng chất lượng khoảng cách trong tập láng giềng có thể quan trọng hơn việc giữ nhiều phương sai tổng. Bảng~\ref{tab:knn} cho thấy sự khác biệt này vẫn xuất hiện khi kích thước tập huấn luyện giảm.
+
+\begin{table}[!htbp]
+\centering
+\caption{Kết quả xác thực của KNN trên ba biểu diễn và ba tỷ lệ}
+\label{tab:knn}
+\reporttablesize
+\begin{tabular}{>{\raggedright\arraybackslash}p{\dimexpr 0.12\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.13\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.12\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.14\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.14\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.15\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.2\linewidth-2\tabcolsep\relax}}
+\toprule
+\textbf{Tỷ lệ} & \textbf{Biểu diễn} & \textbf{Acc.} & \textbf{P. Macro} & \textbf{R. Macro} & \textbf{F1 Macro} & \textbf{F1 trọng số} \\
+\midrule
+80:20 & Gốc & 0,8493 & 0,8395 & 0,8427 & 0,8310 & 0,8379 \\
+80:20 & PCA & 0,8254 & 0,8150 & 0,8187 & 0,8089 & 0,8165 \\
+80:20 & LDA & 0,9354 & 0,9320 & 0,9326 & 0,9318 & 0,9350 \\
+70:30 & Gốc & 0,8357 & 0,8318 & 0,8289 & 0,8181 & 0,8241 \\
+70:30 & PCA & 0,8309 & 0,8221 & 0,8247 & 0,8185 & 0,8249 \\
+70:30 & LDA & 0,9107 & 0,9086 & 0,9075 & 0,9073 & 0,9102 \\
+60:40 & Gốc & 0,8335 & 0,8291 & 0,8268 & 0,8122 & 0,8181 \\
+60:40 & PCA & 0,8204 & 0,8089 & 0,8136 & 0,8077 & 0,8144 \\
+60:40 & LDA & 0,9174 & 0,9153 & 0,9149 & 0,9142 & 0,9173 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Kết quả hồi quy logistic}
+
+Bảng~\ref{tab:logistic} cho thấy đặc trưng gốc đứng đầu trong riêng họ logistic ở ba tỷ lệ. Khoảng cách giữa gốc và LDA nhỏ hơn rõ rệt so với khoảng cách giữa gốc và PCA. Trên 70:30, logistic gốc đạt Macro F1 0,9413 và dẫn đầu trong chín cấu hình của tỷ lệ đó. Kết quả cho thấy một biên tuyến tính có điều chuẩn vẫn cạnh tranh tốt khi các biến gốc liên quan chặt với nhãn còn được giữ lại.
+
+\begin{table}[!htbp]
+\centering
+\caption{Kết quả xác thực của hồi quy logistic}
+\label{tab:logistic}
+\reporttablesize
+\begin{tabular}{>{\raggedright\arraybackslash}p{\dimexpr 0.12\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.13\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.12\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.14\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.14\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.15\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.2\linewidth-2\tabcolsep\relax}}
+\toprule
+\textbf{Tỷ lệ} & \textbf{Biểu diễn} & \textbf{Acc.} & \textbf{P. Macro} & \textbf{R. Macro} & \textbf{F1 Macro} & \textbf{F1 trọng số} \\
+\midrule
+80:20 & Gốc & 0,9426 & 0,9406 & 0,9418 & 0,9408 & 0,9423 \\
+80:20 & PCA & 0,8062 & 0,8014 & 0,7992 & 0,7995 & 0,8063 \\
+80:20 & LDA & 0,9330 & 0,9311 & 0,9306 & 0,9306 & 0,9329 \\
+70:30 & Gốc & 0,9426 & 0,9416 & 0,9415 & 0,9413 & 0,9424 \\
+70:30 & PCA & 0,7927 & 0,7905 & 0,7856 & 0,7863 & 0,7930 \\
+70:30 & LDA & 0,9362 & 0,9336 & 0,9328 & 0,9329 & 0,9358 \\
+60:40 & Gốc & 0,9401 & 0,9395 & 0,9398 & 0,9392 & 0,9402 \\
+60:40 & PCA & 0,7605 & 0,7509 & 0,7491 & 0,7494 & 0,7608 \\
+60:40 & LDA & 0,9246 & 0,9220 & 0,9225 & 0,9220 & 0,9244 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Kết quả máy vector hỗ trợ}
+
+SVM trên đặc trưng gốc đạt Macro F1 cao nhất trong riêng họ SVM ở mỗi tỷ lệ, như Bảng~\ref{tab:svm}. Ở 80:20 và 60:40, nó cũng dẫn đầu trong chín cấu hình tương ứng. SVM trên LDA xếp sau phiên bản gốc ở ba tỷ lệ, nhưng đạt kết quả cao hơn phiên bản PCA. Theo đối chiếu này, biên phi tuyến của kernel RBF vẫn phụ thuộc vào các hướng hoặc thông tin còn lại sau phép chiếu.
+
+\begin{table}[!htbp]
+\centering
+\caption{Kết quả xác thực của SVM RBF}
+\label{tab:svm}
+\reporttablesize
+\begin{tabular}{>{\raggedright\arraybackslash}p{\dimexpr 0.12\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.13\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.12\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.14\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.14\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.15\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.2\linewidth-2\tabcolsep\relax}}
+\toprule
+\textbf{Tỷ lệ} & \textbf{Biểu diễn} & \textbf{Acc.} & \textbf{P. Macro} & \textbf{R. Macro} & \textbf{F1 Macro} & \textbf{F1 trọng số} \\
+\midrule
+80:20 & Gốc & 0,9498 & 0,9478 & 0,9476 & 0,9471 & 0,9493 \\
+80:20 & PCA & 0,8876 & 0,8847 & 0,8833 & 0,8832 & 0,8878 \\
+80:20 & LDA & 0,9354 & 0,9320 & 0,9331 & 0,9324 & 0,9352 \\
+70:30 & Gốc & 0,9330 & 0,9301 & 0,9300 & 0,9300 & 0,9328 \\
+70:30 & PCA & 0,8963 & 0,8938 & 0,8927 & 0,8928 & 0,8963 \\
+70:30 & LDA & 0,9282 & 0,9271 & 0,9245 & 0,9253 & 0,9279 \\
+60:40 & Gốc & 0,9461 & 0,9437 & 0,9439 & 0,9438 & 0,9462 \\
+60:40 & PCA & 0,8778 & 0,8717 & 0,8737 & 0,8719 & 0,8772 \\
+60:40 & LDA & 0,9162 & 0,9145 & 0,9137 & 0,9139 & 0,9168 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{So sánh các mô hình phân loại}
+
+LDA cải thiện nhất quán so với PCA trong cả chín so sánh ghép cặp theo mô hình và tỷ lệ. Trong các so sánh với đặc trưng gốc, hướng thay đổi phụ thuộc thuật toán: KNN có lợi từ LDA, còn logistic và SVM đạt điểm cao hơn trên đặc trưng gốc. Kết quả này phù hợp với sự khác biệt giữa một mô hình dựa vào láng giềng và các mô hình học ranh giới. Hình~\ref{fig:traingap} cho phép so sánh đồng thời hiệu năng xác thực và độ chênh so với phần huấn luyện.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=15.4cm]{figures/classification_training_validation_f1.png}
+\caption{Macro F1 huấn luyện và xác thực của 27 cấu hình}
+\label{fig:traingap}
+\end{figure}
+
+\subsection{Phân tích cấu hình dẫn đầu}
+
+Cấu hình SVM gốc tại 80:20 chọn C = 30 và gamma theo chế độ scale. Macro F1 CV là 0,9293. Trên tập xác thực, cấu hình này dự đoán đúng 397 trong 418 mẫu, đạt Accuracy 94,98\% và Macro F1 0,9471. Hình~\ref{fig:bestcm} cho thấy cặp thừa cân I dự đoán thành bình thường xuất hiện bảy lần, nhiều nhất trong các ô ngoài đường chéo. Bảng~\ref{tab:perclass} cho thấy Recall của thừa cân I thấp nhất, trong khi béo phì II đạt Recall bằng 1,0000 trên 60 mẫu xác thực của lớp đó. Precision và Recall cần được đọc cùng số mẫu vì chúng mô tả các loại sai khác nhau.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=10.7cm]{figures/ma_tran_svm_dan_dau.png}
+\caption{Ma trận nhầm lẫn của SVM gốc trên tập xác thực 80:20}
+\label{fig:bestcm}
+\end{figure}
+
+\begin{table}[!htbp]
+\centering
+\caption{Kết quả theo lớp của SVM gốc tại 80:20}
+\label{tab:perclass}
+\reporttablesize
+\begin{tabular}{>{\raggedright\arraybackslash}p{\dimexpr 0.28\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.18\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.18\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.18\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.18\linewidth-2\tabcolsep\relax}}
+\toprule
+\textbf{Lớp} & \textbf{Precision} & \textbf{Recall} & \textbf{F1} & \textbf{Số mẫu} \\
+\midrule
+Thiếu cân & 0,9286 & 0,9811 & 0,9541 & 53 \\
+Bình thường & 0,8621 & 0,8772 & 0,8696 & 57 \\
+Thừa cân I & 0,9388 & 0,8364 & 0,8846 & 55 \\
+Thừa cân II & 0,9500 & 0,9828 & 0,9661 & 58 \\
+Béo phì I & 0,9714 & 0,9714 & 0,9714 & 70 \\
+Béo phì II & 0,9836 & 1,0000 & 0,9917 & 60 \\
+Béo phì III & 1,0000 & 0,9846 & 0,9922 & 65 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Phân tích quá khớp và điều chuẩn}
+
+Với SVM dẫn đầu, Macro F1 huấn luyện bằng 1,0000, tạo chênh lệch 0,0529 so với xác thực. Chênh lệch lớn nhất là 0,1923 ở KNN–PCA tại 60:40, dùng ba láng giềng và trọng số theo khoảng cách. Sự khác biệt phù hợp với độ nhạy cao của quy tắc láng giềng cục bộ, đặc biệt khi đo điểm trên chính những mẫu tham gia huấn luyện. Logistic–LDA ở tỷ lệ 70:30 có chênh lệch khoảng 0,0038, minh họa trường hợp điểm hai phần gần nhau trong bộ thí nghiệm. Lưới thử C, gamma và thông số KNN giúp điều chỉnh độ phức tạp, nhưng vì mỗi giá trị được xét đồng thời với biểu diễn và tỷ lệ chia, các chênh lệch trên chưa tách riêng tác động nhân quả của từng siêu tham số.

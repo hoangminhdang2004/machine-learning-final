@@ -1,0 +1,2 @@
+selected_class,decision_column,score_columns,teacher_rows,student_rows,validation_rows,teacher_original_features,teacher_pca_features,student_original_features,student_pca_features,teacher_cv_macro_f1,teacher_best_params
+Obesity_Type_III,4,7,751,501,835,30,10,31,10,0.8531108942956523,"{""model__C"": 10, ""model__gamma"": ""scale""}"

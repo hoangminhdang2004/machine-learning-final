@@ -1,0 +1,45 @@
+\section{THỰC NGHIỆM PHÂN CỤM}
+
+\subsection{Thiết kế thực nghiệm}
+
+K-Means và GMM được huấn luyện trên 1.252 dòng của phép chia 60:40 với đặc trưng gốc đã chuẩn hóa và mã hóa. Thử bốn số cụm là 3, 5, 7 và 9. K-Means dùng 15 lần khởi tạo. GMM dùng hiệp phương sai đường chéo, ba lần khởi tạo và tối đa 300 vòng lặp. Cả hai dùng hạt giống 42. Các chỉ số được tính trên 835 dòng xác thực. Hình chiếu PCA hai chiều dùng để quan sát, còn các chỉ số nội bộ dùng toàn bộ không gian đã tiền xử lý.
+
+\subsection{Kết quả K-Means}
+
+Bảng~\ref{tab:cluster} cho thấy k = 7 có Silhouette cao nhất trong các cấu hình đã chạy. Trong riêng K-Means, DB thấp nhất tại k = 9 và CH cao nhất tại k = 3. Số cụm được ưu tiên phụ thuộc tiêu chí dùng để đo độ cô kết và tách biệt. Tất cả cấu hình dự đoán đủ số cụm dự kiến trên tập xác thực.
+
+\begin{table}[!htbp]
+\centering
+\caption{Chỉ số xác thực của cả tám cấu hình phân cụm}
+\label{tab:cluster}
+\reporttablesize
+\begin{tabular}{>{\raggedright\arraybackslash}p{\dimexpr 0.17\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.07\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.18\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.14\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.14\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.15\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.15\linewidth-2\tabcolsep\relax}}
+\toprule
+\textbf{Mô hình} & \textbf{k} & \textbf{Silhouette} & \textbf{DB} & \textbf{CH} & \textbf{ARI} & \textbf{NMI} \\
+\midrule
+K-Means & 3 & 0,1233 & 2,1980 & 111,19 & 0,0838 & 0,1464 \\
+K-Means & 5 & 0,1322 & 2,0627 & 98,14 & 0,2080 & 0,2948 \\
+K-Means & 7 & 0,1442 & 1,9361 & 91,20 & 0,2759 & 0,3408 \\
+K-Means & 9 & 0,1346 & 1,9151 & 79,36 & 0,1765 & 0,2966 \\
+GMM & 3 & 0,0973 & 5,9671 & 35,80 & 0,1043 & 0,1924 \\
+GMM & 5 & 0,0530 & 4,6300 & 36,11 & 0,2407 & 0,3891 \\
+GMM & 7 & 0,0597 & 4,0950 & 33,56 & 0,2334 & 0,3475 \\
+GMM & 9 & 0,0367 & 3,8164 & 25,39 & 0,2794 & 0,3750 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Kết quả GMM}
+
+Bốn cấu hình GMM đều hội tụ theo tiêu chí của bộ ước lượng. k = 9 đạt ARI 0,2794, cao nhất trong cả hai họ mô hình, nhưng Silhouette của cấu hình này là 0,0367. NMI cao nhất ở GMM k = 5. Những kết quả khác chiều cho thấy việc gán nhóm có thể mang một phần thông tin về nhãn ngay cả khi các cụm chưa tách rõ theo khoảng cách Euclid.
+
+\subsection{So sánh và đánh giá}
+
+Hình~\ref{fig:clusters} đặt cụm K-Means, cụm GMM và nhãn thật trên cùng hình chiếu PCA của dữ liệu xác thực. Nhiều màu chồng lấn và hai mô hình tạo ranh giới nhóm khác nhau. Silhouette cao nhất chỉ khoảng 0,1442 và ARI cao nhất còn xa mức đồng thuận hoàn toàn. Các mức liền kề có thể chia sẻ đặc điểm ăn uống và vận động, trong khi nhãn được xây dựng theo BMI. Khoảng cách Euclid trên không gian hỗn hợp hoặc giả định Gaussian đường chéo không buộc các nhóm học được trùng với những khoảng nhãn. Số cụm bằng bảy vì thế chưa đủ để diễn giải mỗi cụm như một mức béo phì tương ứng.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=15.4cm]{figures/clustering_pca_k7.png}
+\caption{K-Means, GMM và nhãn tham chiếu trên hình chiếu PCA, k = 7}
+\label{fig:clusters}
+\end{figure}

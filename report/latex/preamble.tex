@@ -1,0 +1,48 @@
+\usepackage{fontspec}
+\usepackage{polyglossia}
+\setdefaultlanguage{vietnamese}
+\IfFontExistsTF{Times New Roman}{%
+  \setmainfont{Times New Roman}%
+  \newfontfamily\vietnameseFont{Times New Roman}}{%
+  \setmainfont{texgyretermes-regular.otf}[BoldFont=texgyretermes-bold.otf,ItalicFont=texgyretermes-italic.otf,BoldItalicFont=texgyretermes-bolditalic.otf]%
+  \newfontfamily\vietnameseFont{texgyretermes-regular.otf}[BoldFont=texgyretermes-bold.otf,ItalicFont=texgyretermes-italic.otf,BoldItalicFont=texgyretermes-bolditalic.otf]%
+  \PackageWarningNoLine{baocao}{Times New Roman absent; using TeX Gyre Termes}}
+\usepackage[a4paper,left=3cm,right=2cm,top=2cm,bottom=2cm,footskip=0.95cm]{geometry}
+\usepackage{setspace}
+\usepackage{graphicx}
+\usepackage{amsmath,amssymb,unicode-math}
+\setmathfont{texgyretermes-math.otf}
+\usepackage{array,booktabs,float,caption,multicol}
+\usepackage[unicode,hidelinks]{hyperref}
+\usepackage{xurl}
+\usepackage[backend=biber,style=ieee,sorting=none,autolang=none,language=english,doi=true,isbn=false]{biblatex}
+\DeclareLanguageMapping{vietnamese}{english}
+\DefineBibliographyStrings{vietnamese}{and={và},andothers={và cộng sự},jourvol={tập},%
+  volume={tập},number={số},page={trang},pages={trang},edition={ấn bản},url={Trực tuyến}}
+\addbibresource{references.bib}
+\setkomafont{disposition}{\normalfont\bfseries}
+\setkomafont{section}{\normalfont\bfseries\fontsize{15}{19}\selectfont}
+\setkomafont{subsection}{\normalfont\bfseries\fontsize{13}{17}\selectfont}
+\renewcommand*{\sectionformat}{CHƯƠNG \thesection.\enskip}
+\renewcommand*{\subsectionformat}{\thesubsection.\enskip}
+\setcounter{tocdepth}{2}
+\setcounter{secnumdepth}{2}
+\setlength{\parindent}{0.45cm}
+\setlength{\parskip}{3pt plus 1pt}
+\setlength{\tabcolsep}{3pt}
+\setlength{\intextsep}{6pt}
+\setcounter{topnumber}{3}
+\setcounter{totalnumber}{5}
+\renewcommand{\topfraction}{.87}
+\renewcommand{\floatpagefraction}{.73}
+\RedeclareSectionCommand[beforeskip=.80\baselineskip,afterskip=.38\baselineskip]{section}
+\RedeclareSectionCommand[beforeskip=.55\baselineskip,afterskip=.20\baselineskip]{subsection}
+\setlength{\emergencystretch}{2em}
+\captionsetup{font={small},labelfont=bf,labelsep=period,skip=4pt}
+\newcommand{\reporttablesize}{\setstretch{1.12}\fontsize{10.7}{13.4}\selectfont\renewcommand{\arraystretch}{1.1}}
+\gappto\captionsvietnamese{%
+  \renewcommand{\figurename}{Hình}%
+  \renewcommand{\tablename}{Bảng}%
+  \renewcommand{\contentsname}{MỤC LỤC}%
+  \renewcommand{\listfigurename}{DANH MỤC HÌNH ẢNH}%
+  \renewcommand{\listtablename}{DANH MỤC BẢNG BIỂU}}

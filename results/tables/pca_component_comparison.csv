@@ -1,0 +1,5 @@
+components,train_explained_variance,validation_columns,selected_at_90_percent
+2,0.3512333714814724,2,False
+6,0.7373492374904681,6,False
+10,0.9100480299857215,10,True
+15,0.9811388519065676,15,False

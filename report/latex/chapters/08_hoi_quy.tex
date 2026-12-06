@@ -1,0 +1,43 @@
+\section{HỒI QUY TỪ ĐIỂM QUYẾT ĐỊNH CỦA SVM}
+
+\subsection{Xây dựng bài toán hồi quy bổ sung}
+
+Mục tiêu là điểm OVR do SVM sinh cho lớp Obesity\_Type\_III. Với bảy lớp, hàm quyết định cung cấp một cột cho mỗi lớp theo thứ tự của bộ ước lượng. Thứ tự thực tế là Insufficient\_Weight, Normal\_Weight, Obesity\_Type\_I, Obesity\_Type\_II, Obesity\_Type\_III, Overweight\_Level\_I và Overweight\_Level\_II. Lớp cần lấy ở cột thứ năm, tức chỉ số 4 khi đếm từ 0. Điểm là đại lượng liên tục tổng hợp từ bộ phân loại theo cặp; nó không có đơn vị lâm sàng và không phải xác suất đã hiệu chuẩn. Hồi quy ở đây đo độ trung thực khi tái tạo hành vi của SVM, không dự đoán số đo béo phì độc lập \cite{svc}.
+
+\subsection{Thiết kế thực nghiệm hồi quy}
+
+Từ phép chia ngoài 60:40, 1.252 dòng huấn luyện được chia phân tầng tiếp thành 751 dòng huấn luyện SVM và 501 dòng huấn luyện mô hình hồi quy. SVM dùng 10 chiều PCA từ 30 cột mã hóa xuất hiện trong phần dữ liệu của nó, với C = 10 và gamma theo chế độ scale do CV chọn. SVM cố định sinh hai ma trận điểm kích thước 501 × 7 và 835 × 7. Cột đã chọn là mục tiêu huấn luyện cho hồi quy ở ma trận thứ nhất và là giá trị tham chiếu đánh giá ở ma trận thứ hai. Ba phần dữ liệu rời nhau theo chỉ số.
+
+Hồi quy tuyến tính và hồi quy KNN dùng cùng mục tiêu. KNN đặt bảy láng giềng và trọng số theo khoảng cách. Phần huấn luyện hồi quy có 31 cột sau mã hóa, nên biểu diễn rút gọn dùng 10 thành phần PCA, xấp xỉ một phần ba số chiều ban đầu. Các phép biến đổi của mô hình hồi quy học từ 501 dòng, còn 835 dòng xác thực chỉ dùng để dự đoán và so sánh với điểm SVM.
+
+\subsection{Kết quả thực nghiệm}
+
+Bảng~\ref{tab:reg} trình bày đầy đủ bốn cấu hình. KNN–PCA đạt MAE 0,1391 và RMSE 0,4234, thấp nhất trong bốn cấu hình. Với hồi quy tuyến tính, PCA làm RMSE tăng nhẹ từ 1,1985 lên 1,2166; lợi ích của phép nén vì thế phụ thuộc dạng hàm dự đoán.
+
+\begin{table}[!htbp]
+\centering
+\caption{Kết quả hồi quy điểm SVM trên tập xác thực}
+\label{tab:reg}
+\reporttablesize
+\begin{tabular}{>{\raggedright\arraybackslash}p{\dimexpr 0.28\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.16\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.14\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.14\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.14\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.14\linewidth-2\tabcolsep\relax}}
+\toprule
+\textbf{Mô hình} & \textbf{Biểu diễn} & \textbf{Số chiều} & \textbf{MAE} & \textbf{RMSE} & \textbf{R²} \\
+\midrule
+Hồi quy KNN & PCA & 10 & 0,1391 & 0,4234 & 0,9685 \\
+Hồi quy KNN & Gốc & 31 & 0,1540 & 0,4647 & 0,9620 \\
+Hồi quy tuyến tính & Gốc & 31 & 1,0197 & 1,1985 & 0,7475 \\
+Hồi quy tuyến tính & PCA & 10 & 1,0391 & 1,2166 & 0,7398 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{So sánh và phân tích}
+
+Trong Hình~\ref{fig:regplot}, đường chéo biểu thị dự đoán trùng điểm đích. Hai ô của KNN cho thấy nhiều điểm nằm sát đường chéo hơn hai ô của hồi quy tuyến tính. KNN có thể tận dụng tính địa phương của điểm quyết định sau chiếu; hồi quy tuyến tính áp một quan hệ toàn cục. Giá trị R² bằng 0,9685 của KNN–PCA phản ánh mức xấp xỉ cao đối với phương sai của điểm SVM trên tập xác thực đã xét. Nó không đo độ đúng của nhãn phân loại hoặc dự báo một biến sức khỏe quan sát độc lập.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=11.8cm]{figures/regression_svm_score_predictions.png}
+\caption{Điểm SVM đích và điểm dự đoán của bốn cấu hình hồi quy}
+\label{fig:regplot}
+\end{figure}

@@ -1,0 +1,41 @@
+\section{TIỀN XỬ LÝ DỮ LIỆU VÀ THIẾT KẾ THỰC NGHIỆM}
+
+\subsection{Xử lý dữ liệu trùng lặp}
+
+Hai dòng được coi là bản sao khi tất cả 17 trường, gồm cả nhãn, giống nhau hoàn toàn. Sau khi loại 24 bản sao, tập phân tích có 2.087 dòng. Việc giữ cùng một tập dòng sạch cho mọi phép chia tạo cơ sở so sánh nhất quán. Các dòng chỉ giống nhau trên một phần biến vẫn có thể đại diện cho hai quan sát khác nhau.
+
+\subsection{Mã hóa và chuẩn hóa dữ liệu}
+
+Tám biến số được chuẩn hóa bằng trung bình và độ lệch chuẩn của phần huấn luyện. Tám biến phân loại được mã hóa one-hot với đủ cột hạng mục quan sát được; hạng mục chưa thấy tương ứng véc-tơ chỉ báo toàn số 0 trong nhóm cột của biến đó. Trên ba tập huấn luyện chính, phép mã hóa tạo 23 chỉ báo: lần lượt 2, 2, 2, 4, 2, 2, 4 và 5 cột cho Gender, tiền sử gia đình, FAVC, CAEC, SMOKE, SCC, CALC và MTRANS. Cộng với tám biến số, không gian gốc sau xử lý có 31 chiều. Số cột có thể ít hơn trong những nếp gấp thiếu hạng mục hiếm.
+
+\subsection{Phân chia dữ liệu}
+
+Bảng~\ref{tab:splits} ghi số quan sát thực tế. Tỷ lệ lấy xác thực là tỷ lệ danh nghĩa: làm tròn số mẫu xác thực lên đến số nguyên làm tỷ lệ thực tế lệch nhẹ. Mỗi phép chia giữ đủ bảy lớp trong cả hai phần. Mọi ma trận sau xử lý đều được kiểm tra giá trị thiếu và vô hạn.
+
+\begin{table}[!htbp]
+\centering
+\caption{Số mẫu và số chiều theo tỷ lệ huấn luyện–xác thực}
+\label{tab:splits}
+\reporttablesize
+\begin{tabular}{>{\raggedright\arraybackslash}p{\dimexpr 0.2\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.21\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.21\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.19\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.19\linewidth-2\tabcolsep\relax}}
+\toprule
+\textbf{Tỷ lệ} & \textbf{Huấn luyện} & \textbf{Xác thực} & \textbf{Số chiều} & \textbf{Số lớp} \\
+\midrule
+80:20 & 1.669 & 418 & 31 & 7 \\
+70:30 & 1.460 & 627 & 31 & 7 \\
+60:40 & 1.252 & 835 & 31 & 7 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Kiểm soát rò rỉ dữ liệu}
+
+Phép chia diễn ra trước khi học tham số chuẩn hóa và mã hóa. Với phân loại, toàn bộ chuỗi tiền xử lý, giảm chiều và mô hình được fit lại trên phần huấn luyện của mỗi nếp gấp. LDA chỉ nhận nhãn phía huấn luyện. Với giảm chiều thăm dò và phân cụm, phần xác thực được biến đổi bằng tham số đã học trên tập huấn luyện. Nhãn xác thực trong phân cụm chỉ phục vụ ARI, NMI và tô màu tham chiếu sau khi gán cụm. Rủi ro do mẫu tổng hợp có từ trước phép chia vẫn cần được xem xét riêng.
+
+\subsection{Môi trường thực nghiệm}
+
+Môi trường tái lập đã xác minh dùng Python 3.14.7 trên macOS; máy kiểm toán hiện tại báo macOS 12.7.6 và kiến trúc x86\_64. Các thư viện tính toán chính được ghim ở NumPy 2.5.4, Pandas 3.1.0, SciPy 1.18.1, scikit-learn 1.9.1 và Matplotlib 3.11.2. Kết quả thực nghiệm không kèm nhật ký xác thực về mẫu bộ xử lý, bộ nhớ hoặc thời gian huấn luyện, nên báo cáo không dùng tốc độ làm tiêu chí so sánh.
+
+\subsection{Quy trình đánh giá mô hình}
+
+Phép chia phân tầng ngoài và kiểm định chéo (Cross-Validation – CV) nội bộ dùng hạt giống 42. Với mỗi cấu hình phân loại, CV gồm ba nếp gấp xáo trộn, chọn siêu tham số theo Macro F1 rồi huấn luyện lại trên trọn phần huấn luyện ngoài. Sau đó, mô hình được chấm trên tập xác thực ngoài. So sánh các biểu diễn và thuật toán trong cùng tỷ lệ dùng cùng các quan sát. Việc xếp hạng giữa các tỷ lệ mang tính mô tả vì kích thước và thành phần tập xác thực thay đổi. Phân cụm và hồi quy bổ sung dùng phép chia ngoài 60:40; hồi quy còn tách tập huấn luyện theo hai vai trò.

@@ -1,0 +1,52 @@
+\section{PHÂN TÍCH ẢNH HƯỞNG CỦA ĐẶC TRƯNG ĐẦU VÀO}
+
+\subsection{Mục đích thực nghiệm loại bỏ đặc trưng}
+
+Chiều cao và cân nặng tham gia trực tiếp vào cách tính BMI. Trong công trình nguồn, nhóm tác giả dùng BMI làm cơ sở xây dựng nhãn, nên hai biến có thể cho phép mô hình tái tạo một phần quy tắc gán nhãn ngay cả khi các biến hành vi ít phân biệt hơn \cite{data}. Thí nghiệm loại bỏ đặc trưng (ablation study) lượng hóa mức thay đổi khi lấy đi đồng thời hai đầu vào này.
+
+\[
+\mathrm{BMI}=\frac{\text{cân nặng (kg)}}{\text{chiều cao (m)}^2}
+\]
+
+\subsection{Thiết kế thực nghiệm}
+
+Hai nhánh dùng cùng SVM RBF với C = 30, gamma theo chế độ scale, hạt giống 42 và cùng 1.669 dòng huấn luyện, 418 dòng xác thực. Nhánh đầy đủ có 16 biến gốc và 31 cột sau xử lý; nhánh loại bỏ còn 14 biến và 29 cột. Mỗi nhánh học lại chuẩn hóa, mã hóa và bộ phân loại trên phần huấn luyện của chính mình. Chế độ scale vẫn giống nhau, nhưng giá trị gamma hiệu dụng phụ thuộc số chiều và phương sai đầu vào. Các siêu tham số được giữ theo cấu hình đối chứng thay vì tối ưu lại trên bộ 14 biến.
+
+\subsection{Kết quả thực nghiệm}
+
+Bảng~\ref{tab:ablation} và Hình~\ref{fig:abchart} cho thấy cả bốn chỉ số đều giảm khi bỏ hai biến. Accuracy giảm 16,51 điểm phần trăm trên số liệu đầy đủ trước làm tròn; số mẫu đúng giảm từ 397 xuống 328 trên cùng 418 quan sát. Hình~\ref{fig:abcm} trình bày thay đổi phân bố lỗi ở mức lớp. Nhãn thừa cân II giảm dự đoán đúng từ 57 xuống 37, mức giảm nhiều nhất trong bảy nhãn. Béo phì III vẫn có 64 dự đoán đúng trong cả hai nhánh, cho thấy ảnh hưởng của hai biến không đồng nhất theo lớp.
+
+\begin{table}[!htbp]
+\centering
+\caption{So sánh chỉ số trên cùng tập xác thực khi loại hai biến}
+\label{tab:ablation}
+\reporttablesize
+\begin{tabular}{>{\raggedright\arraybackslash}p{\dimexpr 0.34\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.27\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.39\linewidth-2\tabcolsep\relax}}
+\toprule
+\textbf{Chỉ số} & \textbf{Đủ đặc trưng} & \textbf{Bỏ Height và Weight} \\
+\midrule
+Accuracy & 94,98\% & 78,47\% \\
+Macro Precision & 0,9478 & 0,7836 \\
+Macro Recall & 0,9476 & 0,7812 \\
+Macro F1 & 0,9471 & 0,7798 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=11.9cm]{figures/so_sanh_chi_so_bo_bien.png}
+\caption{Chỉ số của SVM trước và sau khi bỏ chiều cao và cân nặng}
+\label{fig:abchart}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=15.6cm]{figures/audit_svm_height_weight_confusion.png}
+\caption{Ma trận nhầm lẫn của hai bộ biến trên cùng tập xác thực}
+\label{fig:abcm}
+\end{figure}
+
+\subsection{Phân tích kết quả}
+
+Kết quả đầy đủ mô tả bài toán có thông tin nhân trắc, trong đó hai biến đầu vào gắn trực tiếp với cách tạo nhãn. Việc sử dụng chúng khác về cơ chế với rò rỉ dữ liệu giữa tập huấn luyện và xác thực. Nhánh bỏ biến còn tuổi, giới tính và tiền sử gia đình bên cạnh ăn uống và vận động, nên kết quả của nhánh này vẫn phản ánh một bộ đầu vào hỗn hợp. Sau khi bỏ cột có một dòng xác thực trùng bộ 14 giá trị với một dòng huấn luyện; phép chia trên dữ liệu gốc vẫn giữ nguyên. Phép so sánh không tách đóng góp riêng của từng biến, không kiểm tra cấu hình tốt nhất có thể đạt được với 14 biến và không cho phép lập luận nhân quả.

@@ -1,0 +1,4 @@
+representation,train_rows,validation_rows,features
+Gốc,1252,835,31
+PCA,1252,835,10
+LDA,1252,835,6

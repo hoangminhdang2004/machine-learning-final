@@ -1,0 +1,508 @@
+% !TeX program = pdflatex
+% Màu sắc và chân trang dựa trên Cuoikitinhtoansongsong.tex.
+\PassOptionsToPackage{table}{xcolor}
+\documentclass{beamer}
+\usetheme{Madrid}
+\usepackage[utf8]{vietnam}
+\DeclareFontShape{T5}{cmss}{m}{it}{<->ssub*cmss/m/sl}{}
+\usepackage{graphicx,amsmath,amssymb,booktabs}
+\usepackage{tcolorbox}
+\tcbuselibrary{skins}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\input{glyphtounicode}
+\pdfgentounicode=1
+
+\definecolor{tableheader}{RGB}{45,85,145}
+\definecolor{backgroundColour}{RGB}{244,243,239}
+\definecolor{textTitle}{RGB}{17,35,71}
+\definecolor{textOrange}{RGB}{194,120,14}
+\setbeamercolor{background canvas}{bg=backgroundColour}
+\setbeamercolor{normal text}{fg=black}
+\setbeamercolor{structure}{fg=textTitle}
+\setbeamercolor{frametitle}{fg=white,bg=textTitle}
+\setbeamercolor{title}{fg=white,bg=textTitle}
+\setbeamercolor{block title}{fg=textOrange,bg=white}
+\setbeamercolor{block body}{fg=black,bg=white}
+\setbeamertemplate{blocks}[rounded][shadow=false]
+\setbeamertemplate{bibliography item}[text]
+\setbeamerfont{frametitle}{size=\large}
+\setbeamerfont{title}{size=\large,series=\bfseries}
+\graphicspath{{figures/}}
+
+\newcommand{\currentauthor}{}
+\newcommand{\nguoilam}[1]{\gdef\currentauthor{#1}}
+\newcommand{\sinhvien}{Hoàng Minh Đăng}
+\newcommand{\masinhvien}{22001559}
+\newcommand{\giangvien}{Cao Văn Chung}
+\newcommand{\namhoc}{2026-2027}
+\newcommand{\bomon}{[Khoa hoặc bộ môn]}
+\nguoilam{\sinhvien}
+\setbeamertemplate{footline}{%
+  \leavevmode\hbox{%
+  \begin{beamercolorbox}[wd=.333333\paperwidth,ht=2.25ex,dp=1ex,center]{author in head/foot}%
+    \usebeamerfont{author in head/foot}\insertshortauthor\currentauthor
+  \end{beamercolorbox}%
+  \begin{beamercolorbox}[wd=.333333\paperwidth,ht=2.25ex,dp=1ex,center]{title in head/foot}%
+    \usebeamerfont{title in head/foot}\insertshorttitle
+  \end{beamercolorbox}%
+  \begin{beamercolorbox}[wd=.333333\paperwidth,ht=2.25ex,dp=1ex,right]{date in head/foot}%
+    \usebeamerfont{date in head/foot}\insertshortdate\hspace*{2em}%
+    \insertframenumber{} / \inserttotalframenumber\hspace*{2ex}%
+  \end{beamercolorbox}}%
+  \vbox{}%
+}
+\title[Phân loại mức độ béo phì]{PHÂN LOẠI MỨC ĐỘ BÉO PHÌ DỰA TRÊN THÓI QUEN ĂN UỐNG VÀ TÌNH TRẠNG HOẠT ĐỘNG THỂ CHẤT BẰNG CÁC PHƯƠNG PHÁP HỌC MÁY}
+\subtitle{Obesity Level Classification Using Machine Learning Methods}
+\author[]{}
+\date[\namhoc]{}
+\newcommand{\cellhead}[1]{\textcolor{white}{\bfseries #1}}
+\newcommand{\highlight}[1]{\textbf{\textcolor{textTitle}{#1}}}
+\newcommand{\chart}[3]{\includegraphics[width=#2,height=#3,keepaspectratio]{#1}}
+\tikzset{
+  card/.style={draw=tableheader!65,fill=white,rounded corners=2pt,align=center,
+               inner sep=4pt,font=\small},
+  result/.style={card,fill=tableheader!11},
+  edge/.style={-{Stealth[length=2.2mm]},thick,draw=tableheader}
+}
+
+\begin{document}
+
+\begin{frame}
+  \centering
+  {\small\bfseries ĐẠI HỌC QUỐC GIA HÀ NỘI\\
+   TRƯỜNG ĐẠI HỌC KHOA HỌC TỰ NHIÊN\par}
+  {\scriptsize \bomon\par}
+  \vspace{1mm}
+  \includegraphics[height=1.1cm]{hinh_nen_hus.jpg}\par
+  {\small Đồ án cá nhân \(\cdot\) Học phần Học máy\par}
+  \vspace{1.1mm}
+  \begin{beamercolorbox}[wd=\textwidth,center,rounded=true,shadow=true,sep=4pt]{title}
+    {\usebeamerfont{title}\inserttitle\par}
+    \vspace{.4mm}
+    {\scriptsize\insertsubtitle\par}
+  \end{beamercolorbox}
+  \vspace{1.2mm}
+  \begin{tcolorbox}[width=.68\textwidth,colback=green!5!white,colframe=green!40!black,
+    coltitle=white,title={Thông tin sinh viên},halign title=center,
+    fonttitle=\bfseries\small,halign=center,arc=3pt,enhanced,drop shadow,
+    top=1mm,bottom=1mm,boxsep=1mm]
+    \small Sinh viên: \sinhvien\ -- \masinhvien\\
+    Giảng viên hướng dẫn: \giangvien\\
+    Năm học: \namhoc
+  \end{tcolorbox}
+\end{frame}
+
+\begin{frame}{Nội dung trình bày}
+  \tableofcontents[hideallsubsections]
+\end{frame}
+
+\section{Giới thiệu đề tài}
+
+\begin{frame}{Câu hỏi và mục tiêu nghiên cứu}
+  \begin{block}{Mô hình học được gì từ dữ liệu?}
+    Dự đoán bảy mức độ từ thói quen ăn uống, hoạt động thể chất và thông tin cơ thể. Chiều cao, cân nặng tham gia cách xác định nhãn qua BMI \cite{data}.
+  \end{block}
+  \begin{columns}[T,onlytextwidth]
+    \column{.325\textwidth}
+    \begin{block}{Chuẩn bị dữ liệu}
+      Khám phá, làm sạch và chia phân tầng.
+    \end{block}
+    \column{.325\textwidth}
+    \begin{block}{So sánh mô hình}
+      Giảm chiều, phân cụm và phân loại.
+    \end{block}
+    \column{.325\textwidth}
+    \begin{block}{Phân tích bổ sung}
+      Hồi quy điểm SVM và loại bỏ đặc trưng.
+    \end{block}
+  \end{columns}
+  \begin{alertblock}{Phạm vi}
+    Thực nghiệm học phần trên bộ UCI. Chưa có xác nhận cho mục đích chẩn đoán lâm sàng.
+  \end{alertblock}
+\end{frame}
+
+\section{Dữ liệu và phương pháp nghiên cứu}
+
+\begin{frame}{Bộ dữ liệu UCI}
+  \begin{block}{Nguồn dữ liệu}
+    \emph{Estimation of Obesity Levels Based on Eating Habits and Physical Condition} \cite{uci}. Dữ liệu khảo sát trực tuyến từ Colombia, Peru và Mexico.
+  \end{block}
+  \begin{table}
+    \centering
+    \renewcommand{\arraystretch}{1.25}
+    \begin{tabular}{l>{\raggedright\arraybackslash}p{6.4cm}}
+      \rowcolor{tableheader}\cellhead{Thành phần} & \cellhead{Thông tin} \\
+      Quan sát ban đầu & \textbf{2.111} dòng \\
+      Đặc trưng đầu vào & \textbf{16}: 8 biến số, 8 biến phân loại \\
+      Nhãn mục tiêu & \textbf{7} mức, từ thiếu cân đến béo phì III \\
+      Nguồn mẫu & Khoảng 77\% mẫu tổng hợp bằng SMOTE \\
+    \end{tabular}
+  \end{table}
+  \small Nhóm biến gồm ăn uống, vận động, thông tin nhân trắc và yếu tố cá nhân.
+\end{frame}
+
+\begin{frame}{Phân bố lớp và chất lượng dữ liệu}
+  \centering
+  \chart{eda_class_distribution.png}{.95\textwidth}{4.85cm}\par
+  \vspace{.6mm}
+  \begin{block}{Làm sạch trước khi chia tập}
+    \highlight{0 ô thiếu}; loại \highlight{24 dòng trùng hoàn toàn}, còn \highlight{2.087 dòng}.
+    Các lớp gốc có từ 272 đến 351 mẫu sau khi UCI đã cân bằng.
+  \end{block}
+\end{frame}
+
+\begin{frame}{Quy trình nghiên cứu}
+  \centering
+  \begin{tikzpicture}
+    \node[card,text width=2.0cm] (raw) at (-4.05,2.3) {Dữ liệu gốc};
+    \node[card,text width=2.0cm] (clean) at (-1.35,2.3) {Khử trùng};
+    \node[card,text width=2.0cm] (split) at (1.35,2.3) {Chia phân tầng};
+    \node[card,text width=2.0cm] (transform) at (4.05,2.3) {Tiền xử lý\\học từ tập\\huấn luyện};
+    \draw[edge] (raw) -- (clean);
+    \draw[edge] (clean) -- (split);
+    \draw[edge] (split) -- (transform);
+    \node[card,text width=2.0cm] (clu) at (-4.05,.25) {Gốc\\Phân cụm};
+    \node[card,text width=2.0cm] (cla) at (-1.35,.25) {Gốc, PCA, LDA\\Phân loại};
+    \node[card,text width=2.0cm] (reg) at (1.35,.25) {Điểm SVM\\Hồi quy};
+    \node[card,text width=2.0cm] (abl) at (4.05,.25) {SVM đủ biến\\so với bỏ hai biến};
+    \draw[thick,draw=tableheader] (transform.south) -- (4.05,1.22) -- (-4.05,1.22);
+    \foreach \x/\branch in {-4.05/clu,-1.35/cla,1.35/reg,4.05/abl}
+      \draw[edge] (\x,1.22) -- (\branch.north);
+    \node[result,text width=10.1cm] (eval) at (0,-1.34) {Dự đoán và đánh giá trên tập xác thực};
+    \foreach \branch in {clu,cla,reg,abl}
+      \draw[edge] (\branch.south) -- (\branch.south |- eval.north);
+  \end{tikzpicture}
+  \begin{block}{Ranh giới giữa huấn luyện và đánh giá}
+    Tập xác thực chỉ dùng phép biến đổi đã học. Trong phân loại, tiền xử lý và giảm chiều được học lại ở phần huấn luyện của mỗi nếp gấp.
+  \end{block}
+\end{frame}
+
+\begin{frame}{Tiền xử lý và ba phép chia}
+  \begin{columns}[T,onlytextwidth]
+    \column{.49\textwidth}
+    \begin{block}{Từ 16 biến đến 31 chiều}
+      \begin{itemize}
+        \item Chuẩn hóa 8 biến số.
+        \item Mã hóa one-hot 8 biến phân loại thành 23 cột.
+        \item Bỏ qua hạng mục chưa thấy khi xác thực.
+      \end{itemize}
+    \end{block}
+    \column{.49\textwidth}
+    \begin{table}
+      \centering\small
+      \setlength{\tabcolsep}{4pt}
+      \renewcommand{\arraystretch}{1.28}
+      \begin{tabular}{lrr}
+        \rowcolor{tableheader}\cellhead{Tỷ lệ} & \cellhead{Huấn luyện} & \cellhead{Xác thực}\\
+      80:20 & 1.669 & 418 \\
+      70:30 & 1.460 & 627 \\
+      60:40 & 1.252 & 835 \\
+      \end{tabular}
+    \end{table}
+  \end{columns}
+  \vspace{1.2mm}
+  \begin{block}{Kiểm tra sau chia}
+    Khử trùng trước khi chia. Phân tầng theo nhãn, hạt giống 42. Mỗi tập có đủ bảy lớp; ma trận sau xử lý không có giá trị thiếu hay vô hạn.
+  \end{block}
+\end{frame}
+
+\begin{frame}{PCA và LDA giữ lại thông tin nào?}
+  \begin{columns}[T,onlytextwidth]
+    \column{.49\textwidth}
+    \begin{block}{PCA \(\cdot\) Không giám sát \cite{pca}}
+      \(\displaystyle \max_{\lVert v\rVert=1} v^\top S v\)\\[.7mm]
+      Giữ hướng có phương sai lớn. Tín hiệu phân lớp có thể nằm ở hướng phương sai thấp.
+    \end{block}
+    \column{.49\textwidth}
+    \begin{block}{LDA \(\cdot\) Có giám sát \cite{isl}}
+      \(\displaystyle \max_v\frac{v^\top S_B v}{v^\top S_W v}\)\\[.7mm]
+      Ưu tiên tách lớp so với phân tán trong lớp; số hướng bị giới hạn bởi số lớp.
+    \end{block}
+  \end{columns}
+  \centering
+  \chart{pca_explained_variance.png}{.77\textwidth}{3.5cm}
+\end{frame}
+
+\section{Kết quả thực nghiệm}
+
+\begin{frame}{Giảm chiều trên phép chia 60:40}
+  \centering
+  \chart{reduction_validation_projections.png}{\textwidth}{4.6cm}
+  \begin{columns}[T,onlytextwidth]
+    \column{.32\textwidth}\begin{block}{Gốc}\centering \highlight{31 chiều}\end{block}
+    \column{.33\textwidth}\begin{block}{PCA}\centering \highlight{10 chiều}, 91,00\%\end{block}
+    \column{.32\textwidth}\begin{block}{LDA}\centering \highlight{6 chiều}, từ 7 lớp\end{block}
+  \end{columns}
+  \small PCA đo phương sai trên huấn luyện. Hình chiếu xác thực cho thấy mức chồng lấn; so sánh dự đoán cần dùng chỉ số phân loại.
+\end{frame}
+
+\begin{frame}{Hai cách hình thành cụm}
+  \begin{columns}[T,onlytextwidth]
+    \column{.49\textwidth}
+    \begin{block}{K-Means}
+      Gán vào tâm gần nhất. Phù hợp với cụm gọn theo khoảng cách Euclid.
+    \end{block}
+    \column{.49\textwidth}
+    \begin{block}{Hỗn hợp Gaussian (GMM)}
+      Gán theo xác suất thành viên lớn nhất. Hiệp phương sai đường chéo giới hạn hình dạng cụm.
+    \end{block}
+  \end{columns}
+  \centering
+  \chart{clustering_pca_k7.png}{\textwidth}{3.75cm}\par
+  \small Hình chiếu PCA tại \(k=7\). Nhãn thật chỉ dùng đối chiếu.
+\end{frame}
+
+\begin{frame}{Phân cụm tách yếu theo không gian đặc trưng}
+  \begin{table}
+    \centering\small
+    \setlength{\tabcolsep}{4.4pt}
+    \renewcommand{\arraystretch}{1.14}
+    \begin{tabular}{lrrrrrr}
+      \rowcolor{tableheader}
+      \cellhead{Mô hình} & \cellhead{\(k\)} & \cellhead{Silhouette} & \cellhead{DB} & \cellhead{CH} & \cellhead{ARI} & \cellhead{NMI}\\
+      K-Means & 3 & 0,1233 & 2,20 & 111,19 & 0,0838 & 0,1464 \\
+      K-Means & 5 & 0,1322 & 2,06 & 98,14 & 0,2080 & 0,2948 \\
+      K-Means & 7 & \textbf{0,1442} & 1,94 & 91,20 & 0,2759 & 0,3408 \\
+      K-Means & 9 & 0,1346 & 1,92 & 79,36 & 0,1765 & 0,2966 \\
+      GMM & 3 & 0,0973 & 5,97 & 35,80 & 0,1043 & 0,1924 \\
+      GMM & 5 & 0,0530 & 4,63 & 36,11 & 0,2407 & \textbf{0,3891} \\
+      GMM & 7 & 0,0597 & 4,09 & 33,56 & 0,2334 & 0,3475 \\
+      GMM & 9 & 0,0367 & 3,82 & 25,39 & \textbf{0,2794} & 0,3750 \\
+    \end{tabular}
+  \end{table}
+  \begin{block}{Hai góc nhìn đánh giá trên 835 mẫu xác thực}
+    \small Silhouette, Davies--Bouldin (DB) và Calinski--Harabasz (CH) đo cấu trúc cụm. ARI và NMI đối chiếu với nhãn. K-Means \(k=7\) dẫn đầu Silhouette; GMM \(k=9\) dẫn đầu ARI.
+  \end{block}
+\end{frame}
+
+\begin{frame}{Ba phương pháp phân loại}
+  \begin{block}{Láng giềng gần nhất (KNN)}
+    Dự đoán từ các mẫu gần truy vấn. Số láng giềng và cách tính trọng số điều khiển độ nhạy cục bộ.
+  \end{block}
+  \begin{block}{Hồi quy logistic}
+    Học ranh giới tuyến tính đa lớp. Điều chuẩn \(L_2\) hạn chế hệ số lớn.
+  \end{block}
+  \begin{block}{Máy vector hỗ trợ (SVM) \cite{svm}}
+    Tách lớp theo biên. Kernel RBF mô tả quan hệ phi tuyến
+    \(K(x,x')=\exp(-\gamma\lVert x-x'\rVert^2)\).
+  \end{block}
+\end{frame}
+
+\begin{frame}{Thiết kế 27 cấu hình phân loại}
+  \centering
+  \begin{tikzpicture}
+    \node[card,text width=3.2cm] (m) at (-3.72,1.4)
+      {\textbf{3 thuật toán}\\KNN, logistic, SVM};
+    \node[card,text width=2.8cm] (r) at (0,1.4)
+      {\textbf{3 biểu diễn}\\Gốc, PCA, LDA};
+    \node[card,text width=2.8cm] (d) at (3.72,1.4)
+      {\textbf{3 tỷ lệ}\\80:20, 70:30, 60:40};
+    \node[result,text width=4.6cm] (n) at (0,-.1)
+      {\textbf{27 cấu hình}};
+    \draw[edge] (m.south) -- ([xshift=-14mm]n.north);
+    \draw[edge] (r.south) -- (n.north);
+    \draw[edge] (d.south) -- ([xshift=14mm]n.north);
+  \end{tikzpicture}
+  \begin{block}{Chọn siêu tham số trên tập huấn luyện}
+    Kiểm định chéo phân tầng 3 nếp gấp, tối ưu Macro F1. Chấm trên tập xác thực sau khi huấn luyện lại mô hình đã chọn.
+  \end{block}
+  \begin{block}{Đọc bốn chỉ số chính}
+    \small Accuracy là tỷ lệ đúng. Macro Precision, Macro Recall và Macro F1 tính trung bình đều qua lớp, giúp mỗi lớp có trọng số như nhau.
+  \end{block}
+\end{frame}
+
+\begin{frame}{Macro F1 xác thực theo thuật toán và biểu diễn}
+  \centering
+  \chart{so_sanh_phan_loai.png}{\textwidth}{4.7cm}
+  \begin{block}{Ưu tiên so sánh trong cùng phép chia}
+    \small LDA cải thiện KNN ở cả ba tỷ lệ. Giữ đặc trưng gốc cho điểm cao nhất trong từng họ logistic và SVM. Ba tỷ lệ dùng các tập xác thực khác nhau.
+  \end{block}
+\end{frame}
+
+\begin{frame}{Cấu hình dẫn đầu trên tập xác thực}
+  \begin{columns}[c,onlytextwidth]
+    \column{.61\textwidth}
+    \centering\chart{ma_tran_svm_dan_dau.png}{\linewidth}{6.55cm}
+    \column{.37\textwidth}
+    \begin{block}{SVM RBF \(\cdot\) Gốc \(\cdot\) 80:20}
+      \highlight{94,98\%} Accuracy\\
+      \highlight{0,9471} Macro F1\\
+      397/418 dự đoán đúng
+    \end{block}
+    \small
+    \begin{itemize}
+      \item \(C=30\), \(\gamma\) theo chế độ \emph{scale}.
+      \item Thừa cân I bị dự đoán thành bình thường 7 lần, nhiều nhất trong các lỗi.
+      \item Béo phì II đúng 60/60 mẫu.
+    \end{itemize}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Quá khớp và điều chuẩn}
+  \begin{table}
+    \centering\small
+    \setlength{\tabcolsep}{5pt}
+    \renewcommand{\arraystretch}{1.25}
+    \begin{tabular}{lrrr}
+      \rowcolor{tableheader}\cellhead{Cấu hình} & \cellhead{Huấn luyện} & \cellhead{Xác thực} & \cellhead{Chênh lệch}\\
+      SVM gốc, 80:20 & 1,0000 & 0,9471 & 0,0529 \\
+      KNN--PCA, 60:40 & 1,0000 & 0,8077 & 0,1923 \\
+      Logistic--LDA, 70:30 & 0,9368 & 0,9329 & 0,0038 \\
+    \end{tabular}
+  \end{table}
+  \small Các giá trị là Macro F1. KNN--PCA 60:40 có chênh lệch lớn nhất trong 27 cấu hình.
+  \begin{block}{Các tham số chi phối độ phức tạp}
+    \begin{itemize}
+      \item KNN: ít láng giềng, trọng số theo khoảng cách làm dự đoán nhạy với mẫu gần.
+      \item Logistic và SVM: \(C\) nhỏ tăng mức điều chuẩn.
+      \item SVM RBF: \(\gamma\) lớn làm ảnh hưởng của mẫu suy giảm nhanh hơn theo khoảng cách.
+    \end{itemize}
+  \end{block}
+\end{frame}
+
+\begin{frame}{Hồi quy điểm quyết định của SVM}
+  \centering
+  \begin{tikzpicture}
+    \node[card,text width=3.9cm] (svm) at (0,2.68) {Huấn luyện SVM\\751 mẫu, PCA 10 chiều};
+    \node[result,text width=3.8cm] (ovr) at (0,1.15) {Lấy điểm OVR thứ 5\\cho lớp béo phì III};
+    \node[card,text width=4.4cm] (train) at (-2.85,-.35)
+      {Huấn luyện hồi quy\\501 mẫu, mục tiêu do SVM tạo};
+    \node[card,text width=4.4cm] (val) at (2.85,-.35)
+      {Đánh giá hồi quy\\835 mẫu, dự đoán so với điểm SVM};
+    \draw[edge] (svm) -- (ovr);
+    \draw[edge] (ovr.south) -- (train.north);
+    \draw[edge] (ovr.south) -- (val.north);
+  \end{tikzpicture}
+  \begin{block}{Một-đối-còn-lại (OVR) \cite{svc}}
+    \small SVM tổng hợp điểm từ các cặp lớp thành bảy cột. Dùng một cột liên tục làm mục tiêu, không hiệu chuẩn xác suất hay đo lường lâm sàng.
+  \end{block}
+  \small Hồi quy tuyến tính và KNN dùng đặc trưng gốc hoặc PCA 10 chiều.
+\end{frame}
+
+\begin{frame}{Hồi quy KNN--PCA bám sát điểm SVM nhất}
+  \begin{columns}[c,onlytextwidth]
+    \column{.51\textwidth}
+    \centering\includegraphics[width=\linewidth,height=5.8cm,keepaspectratio,trim=366bp 0bp 0bp 290bp,clip]{regression_svm_score_predictions.png}
+    \column{.49\textwidth}
+    \begin{table}
+      \centering\footnotesize
+      \setlength{\tabcolsep}{2.5pt}
+      \renewcommand{\arraystretch}{1.26}
+      \begin{tabular}{lrrr}
+        \rowcolor{tableheader}
+        \cellhead{Cấu hình} & \cellhead{MAE} & \cellhead{RMSE} & \cellhead{\(R^2\)}\\
+      KNN--PCA & \textbf{0,1391} & \textbf{0,4234} & \textbf{0,9685} \\
+      KNN--Gốc & 0,1540 & 0,4647 & 0,9620 \\
+      Tuyến tính--Gốc & 1,0197 & 1,1985 & 0,7475 \\
+      Tuyến tính--PCA & 1,0391 & 1,2166 & 0,7398 \\
+      \end{tabular}
+    \end{table}
+    \small Đặc trưng gốc: 31 chiều. PCA: 10 chiều.
+  \end{columns}
+  \begin{block}{Diễn giải}
+    \small \(R^2\) cao phản ánh khả năng tái tạo điểm của SVM trên xác thực. Đường chéo là vị trí dự đoán trùng với điểm đích.
+  \end{block}
+\end{frame}
+
+\begin{frame}{Loại chiều cao và cân nặng làm giảm hiệu năng}
+  \small Cùng SVM RBF (\(C=30\), \(\gamma\) theo \emph{scale}), hạt giống 42 và 418 mẫu xác thực 80:20.
+  \begin{columns}[c,onlytextwidth]
+    \column{.51\textwidth}
+    \centering\chart{so_sanh_bo_bien.png}{\linewidth}{4.25cm}
+    \column{.49\textwidth}
+    \begin{table}
+      \centering\footnotesize
+      \setlength{\tabcolsep}{2.9pt}
+      \renewcommand{\arraystretch}{1.24}
+      \begin{tabular}{lrr}
+        \rowcolor{tableheader}\cellhead{Chỉ số} & \cellhead{Đủ 16} & \cellhead{Còn 14}\\
+      Accuracy & 94,98\% & 78,47\% \\
+      Macro Precision & 0,9478 & 0,7836 \\
+      Macro Recall & 0,9476 & 0,7812 \\
+      Macro F1 & 0,9471 & 0,7798 \\
+      \end{tabular}
+    \end{table}
+  \end{columns}
+  \begin{block}{Chênh lệch Accuracy: giảm 16,51 điểm phần trăm}
+    \small Nhãn được xây dựng từ \(\displaystyle\mathrm{BMI}
+    =\frac{\text{cân nặng (kg)}}{\text{chiều cao (m)}^2}\) \cite{data}.
+    Hai biến cung cấp tín hiệu gần với quy tắc gán nhãn.
+  \end{block}
+\end{frame}
+
+\section{Thảo luận và đánh giá}
+
+\begin{frame}{Lỗi thay đổi theo lớp khi bỏ hai biến}
+  \centering
+  \chart{audit_svm_height_weight_confusion.png}{\textwidth}{4.75cm}
+  \begin{block}{Thừa cân II giảm nhiều dự đoán đúng nhất}
+    Từ 57 xuống 37 mẫu đúng. So sánh giữ nguyên phép chia và cấu hình; các biến còn lại vẫn gồm tuổi, giới tính và tiền sử gia đình.
+  \end{block}
+  \small Liên hệ giữa đầu vào và cách gán nhãn khác với rò rỉ thông tin giữa tập huấn luyện và xác thực.
+\end{frame}
+
+\begin{frame}{Giới hạn ảnh hưởng đến cách đọc kết quả}
+  \begin{block}{Dữ liệu và nhãn}
+    \small Khoảng 77\% mẫu tổng hợp \cite{uci}; BMI gắn trực tiếp với hai đầu vào. Chưa xác lập khả năng khái quát sang quần thể độc lập.
+  \end{block}
+  \begin{block}{Chọn mô hình và đánh giá}
+    \small Cấu hình dẫn đầu được chọn từ điểm xác thực; chưa có tập kiểm thử độc lập. Điểm phân cụm thấp cho thấy mức tách và đồng thuận hạn chế.
+  \end{block}
+  \begin{block}{Hồi quy điểm SVM}
+    \small Đích do mô hình sinh. Số chiều PCA của SVM được xác định trước CV nội bộ; kiểm toán từng nếp gấp vẫn cho 10 chiều.
+  \end{block}
+\end{frame}
+
+\section{Kết luận và hướng phát triển}
+
+\begin{frame}{Kết luận và hướng phát triển}
+  \begin{columns}[T,onlytextwidth]
+    \column{.49\textwidth}
+    \begin{block}{Kết quả của đồ án}
+      \begin{itemize}
+        \item Tiền xử lý có kiểm soát và ba phép chia phân tầng.
+        \item LDA hỗ trợ KNN; SVM gốc dẫn đầu xác thực. Phân cụm chỉ khớp một phần với nhãn.
+        \item Hồi quy tái tạo điểm SVM; thí nghiệm bỏ biến cho thấy vai trò lớn của chiều cao và cân nặng.
+      \end{itemize}
+    \end{block}
+    \column{.49\textwidth}
+    \begin{block}{Bước nghiên cứu tiếp theo}
+      \begin{itemize}
+        \item Kiểm thử trên dữ liệu thực, độc lập.
+        \item Kiểm định chéo lồng nhau; chọn số chiều trong từng nếp gấp.
+        \item Chọn nhóm đặc trưng và diễn giải sai số theo lớp.
+      \end{itemize}
+    \end{block}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Tài liệu tham khảo}
+  \small
+  \begin{thebibliography}{9}
+    \bibitem{data} F. Mendoza Palechor và A. de la Hoz Manotas,
+    “Dataset for estimation of obesity levels based on eating habits and physical condition in individuals from Colombia, Peru and Mexico,”
+    \emph{Data in Brief}, 2019.
+    \href{https://doi.org/10.1016/j.dib.2019.104344}{DOI: 10.1016/j.dib.2019.104344}.
+    \bibitem{uci} UCI Machine Learning Repository,
+    \emph{Estimation of Obesity Levels Based on Eating Habits and Physical Condition}, 2019.
+    \href{https://archive.ics.uci.edu/dataset/544}{Bộ dữ liệu UCI 544}.
+    \bibitem{pca} I. T. Jolliffe và J. Cadima, “Principal component analysis: a review and recent developments,”
+    2016. \href{https://doi.org/10.1098/rsta.2015.0202}{DOI: 10.1098/rsta.2015.0202}.
+    \bibitem{isl} G. James, D. Witten, T. Hastie và R. Tibshirani,
+    \emph{An Introduction to Statistical Learning}, ấn bản 2, Springer, 2021.
+    \bibitem{svm} C. Cortes và V. Vapnik, “Support-vector networks,”
+    \emph{Machine Learning}, 1995.
+    \href{https://doi.org/10.1007/BF00994018}{DOI: 10.1007/BF00994018}.
+    \bibitem{svc} Nhóm phát triển scikit-learn,
+    \href{https://scikit-learn.org/stable/modules/generated/sklearn.svm.SVC.html}{Tài liệu SVC và điểm quyết định OVR}.
+  \end{thebibliography}
+\end{frame}
+
+\begin{frame}{Câu hỏi và thảo luận}
+  \centering
+  {\Large\bfseries\color{textTitle}
+    XIN CẢM ƠN THẦY/CÔ VÀ CÁC BẠN\\[.8mm]ĐÃ LẮNG NGHE\par}
+\end{frame}
+
+\end{document}

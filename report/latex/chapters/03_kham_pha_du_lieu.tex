@@ -1,0 +1,67 @@
+\section{MÔ TẢ VÀ KHÁM PHÁ DỮ LIỆU}
+
+\subsection{Nguồn gốc bộ dữ liệu}
+
+Bộ dữ liệu Estimation of Obesity Levels Based on Eating Habits and Physical Condition được công bố qua UCI. Nhóm tác giả thu thập câu trả lời khảo sát trực tuyến tại Colombia, Peru và Mexico. Sau bước xử lý dữ liệu khảo sát, bài báo ghi 485 quan sát trước cân bằng. Các lớp mất cân đối được bổ sung mẫu bằng kỹ thuật lấy mẫu thiểu số tổng hợp (Synthetic Minority Over-sampling Technique – SMOTE) trong Weka. Tài liệu UCI công bố khoảng 77\% quan sát tổng hợp và 23\% thu trực tiếp; lấy chênh lệch 1.626 trên 2.111 dòng phát hành cho tỷ lệ suy ra 77,025\%, phù hợp với cách làm tròn trong nguồn \cite{data}\cite{uci}. Các cột được phát hành không có chỉ báo nguồn gốc ở cấp quan sát, nên không thể xác nhận tỷ lệ đó trong từng tập sau khi khử trùng.
+
+\subsection{Cấu trúc bộ dữ liệu}
+
+Tệp CSV gốc có 2.111 dòng, 16 biến đầu vào và nhãn NObeyesdad. Bảng~\ref{tab:features} mô tả tám biến được xử lý như biến số và tám biến phân loại dựa trên tệp thực nghiệm và bảng câu hỏi của tác giả \cite{data}. Một số đại lượng có ý nghĩa theo mức trả lời nhưng xuất hiện dưới dạng số có phần thập phân trong dữ liệu phát hành, phù hợp với việc xử lý chúng dưới dạng số trong dự án. Các mã mức của những biến này cần được phân biệt với đơn vị vật lý của chiều cao và cân nặng.
+
+\begin{table}[!htbp]
+\centering
+\caption{Mô tả biến đầu vào và biến mục tiêu}
+\label{tab:features}
+\reporttablesize
+\begin{tabular}{>{\raggedright\arraybackslash}p{\dimexpr 0.34\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.48\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.18\linewidth-2\tabcolsep\relax}}
+\toprule
+\textbf{Tên biến} & \textbf{Ý nghĩa} & \textbf{Kiểu} \\
+\midrule
+Age & Tuổi, tính theo năm & Số \\
+Height & Chiều cao, tính theo mét & Số \\
+Weight & Cân nặng, tính theo kilôgam & Số \\
+FCVC & Tần suất ăn rau trong bữa & Số \\
+NCP & Số bữa ăn chính & Số \\
+CH2O & Mức tiêu thụ nước hằng ngày & Số \\
+FAF & Tần suất hoạt động thể chất & Số \\
+TUE & Mức thời gian dùng thiết bị công nghệ & Số \\
+Gender & Giới tính ghi trong khảo sát & Phân loại \\
+family\_\allowbreak{}history\_\allowbreak{}with\_\allowbreak{}overweight & Tiền sử gia đình có người thừa cân & Phân loại \\
+FAVC & Thường xuyên ăn thực phẩm giàu năng lượng & Phân loại \\
+CAEC & Tần suất ăn giữa các bữa & Phân loại \\
+SMOKE & Tình trạng hút thuốc & Phân loại \\
+SCC & Theo dõi năng lượng tiêu thụ & Phân loại \\
+CALC & Tần suất sử dụng đồ uống có cồn & Phân loại \\
+MTRANS & Phương tiện di chuyển thường dùng & Phân loại \\
+NObeyesdad & Mức độ béo phì theo bảy nhãn & Phân loại (đích) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Phân tích biến mục tiêu}
+
+Bảy lớp có từ 272 đến 351 dòng trước khử trùng, tương đương khoảng 12,88\% đến 16,63\% tổng số dòng. Theo thứ tự tăng mức nhãn, số dòng thuộc lớp thiếu cân, cân nặng bình thường, thừa cân I, thừa cân II, béo phì I, béo phì II và béo phì III lần lượt là 272, 287, 290, 290, 351, 297 và 324. Hình~\ref{fig:distribution} thể hiện toàn bộ số đếm; chênh lệch giữa hai lớp cực trị là 79 dòng. Mức cân bằng quan sát được mô tả bộ dữ liệu sau SMOTE. Việc chia phân tầng và dùng Macro F1 giúp giữ mức quan tâm tương đương cho từng lớp trong đánh giá.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=10.6cm]{figures/eda_class_distribution.png}
+\caption{Phân bố bảy lớp trên dữ liệu phát hành trước khử trùng}
+\label{fig:distribution}
+\end{figure}
+
+\subsection{Phân tích chất lượng dữ liệu}
+
+Không có ô thiếu. Có 24 dòng trùng hoàn toàn trong tệp 2.111 dòng; kiểm tra này không phát hiện được mọi quan sát gần trùng. Tuổi trải từ 14 đến 61, chiều cao từ 1,45 đến 1,98 m và cân nặng từ 39 đến 173 kg. Hình~\ref{fig:numeric} cho thấy các thang đo khác nhau và một số biến mức có những vùng tập trung rõ. Trong nhóm biến liên tục, độ lệch chuẩn của cân nặng khoảng 26,19 kg, trong khi của chiều cao khoảng 0,0933 m. Sự khác biệt thang đo có ý nghĩa trực tiếp với thuật toán dựa trên khoảng cách.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=15.4cm]{figures/eda_numeric_distributions.png}
+\caption{Phân bố tám biến số trên dữ liệu phát hành}
+\label{fig:numeric}
+\end{figure}
+
+Tần số theo hạng mục cũng không đồng đều. Có 2.067 dòng khai không hút thuốc, 2.015 dòng không theo dõi lượng calo và 1.580 dòng sử dụng phương tiện công cộng. Mức Always của CALC chỉ có một dòng. Khi một hạng mục hiếm vắng mặt ở phần huấn luyện, phép mã hóa phải xử lý được nó ở phần xác thực mà không ước lượng lại danh mục. Tương quan Pearson lớn nhất theo trị tuyệt đối giữa các cặp biến số là 0,4631 giữa chiều cao và cân nặng. Hệ số này đo liên hệ tuyến tính, còn công thức BMI liên hệ hai biến theo một quy tắc phi tuyến \cite{data}.
+
+\subsection{Nhận xét kết quả khám phá dữ liệu}
+
+Chất lượng dữ liệu ủng hộ việc khử trùng, chuẩn hóa và xử lý hạng mục chưa thấy. Quan hệ giữa hai số đo cơ thể và nhãn cung cấp cơ sở để so sánh với bộ biến không chứa chiều cao, cân nặng.

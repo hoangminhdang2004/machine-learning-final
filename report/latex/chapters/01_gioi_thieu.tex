@@ -1,0 +1,28 @@
+\section{GIỚI THIỆU ĐỀ TÀI}
+
+\subsection{Bối cảnh nghiên cứu}
+
+Dữ liệu về ăn uống, vận động và đặc điểm cơ thể kết hợp nhiều kiểu biến, từ cân nặng và chiều cao đo trên thang liên tục đến phương tiện đi lại ghi theo hạng mục. Phân loại bảy mức độ trên một tập dữ liệu như vậy là dịp khảo sát cách biểu diễn dữ liệu ảnh hưởng đến kết quả học máy. Một câu hỏi đặc biệt quan trọng là mô hình đang khai thác thông tin hành vi đến mức nào khi đồng thời được cung cấp những đại lượng dùng để xác định nhãn. Trong bộ dữ liệu này, bài báo gốc mô tả quá trình gán nhãn dựa trên chỉ số khối cơ thể (Body Mass Index – BMI), vốn được tính từ cân nặng và chiều cao \cite{data}.
+
+\subsection{Lý do lựa chọn đề tài}
+
+Cùng một tập dữ liệu cho phép tổ chức các bài toán học có giám sát và học không giám sát. Nhãn cho phép phân tích sai số theo lớp. Phân cụm cho phép kiểm tra liệu cấu trúc đầu vào có phù hợp với cách gán nhãn. Hai kiểu biến tạo điều kiện đánh giá các lựa chọn tiền xử lý và giảm chiều.
+
+\subsection{Mục tiêu nghiên cứu}
+
+Mục tiêu thứ nhất là xác minh cấu trúc và chất lượng dữ liệu, xây dựng quy trình tiền xử lý tái lập được và kiểm soát việc sử dụng tập xác thực. Mục tiêu thứ hai là so sánh các biểu diễn gốc, PCA và LDA, đo chất lượng phân cụm, rồi đánh giá KNN, hồi quy logistic và SVM trên ba tỷ lệ chia. Hai mục tiêu bổ sung là xấp xỉ điểm quyết định của một lớp bằng hồi quy và khảo sát độ nhạy của cấu hình SVM dẫn đầu khi bỏ đồng thời chiều cao và cân nặng.
+
+\subsection{Phạm vi nghiên cứu}
+
+Nghiên cứu sử dụng bộ dữ liệu UCI phát hành đã cân bằng lớp, các phép chia phân tầng cố định và những cấu hình có kết quả lưu trong dự án \cite{uci}. Đơn vị đánh giá là quan sát trong tập dữ liệu. Đây là thực nghiệm học phần; việc xác nhận một công cụ chẩn đoán lâm sàng hoặc ngoại suy sang quần thể độc lập nằm ngoài phạm vi. Trong báo cáo, “tập xác thực” chỉ phần dữ liệu giữ lại ngoài huấn luyện. “Phần chấm điểm của nếp gấp” chỉ phần được giữ lại ở một vòng kiểm định chéo nội bộ.
+
+\subsection{Quy trình nghiên cứu}
+
+Hình~\ref{fig:workflow} trình bày các nhánh nghiên cứu. SVM có hai vai trò bổ sung: tạo mục tiêu liên tục trong hồi quy và làm cấu hình đối chứng trong phép loại bỏ hai biến.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=14.7cm]{figures/quy_trinh_nghien_cuu.png}
+\caption{Quy trình nghiên cứu và các nhánh đánh giá}
+\label{fig:workflow}
+\end{figure}

@@ -1,0 +1,7 @@
+ratio,split,rows,features,classes,nan,infinite
+4:1,train,1669,31,7,0,0
+4:1,validation,418,31,7,0,0
+7:3,train,1460,31,7,0,0
+7:3,validation,627,31,7,0,0
+6:4,train,1252,31,7,0,0
+6:4,validation,835,31,7,0,0

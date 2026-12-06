@@ -1,0 +1,99 @@
+feature_set,actual_class,predicted_class,count
+Đủ biến,Insufficient_Weight,Insufficient_Weight,52
+Đủ biến,Insufficient_Weight,Normal_Weight,1
+Đủ biến,Insufficient_Weight,Overweight_Level_I,0
+Đủ biến,Insufficient_Weight,Overweight_Level_II,0
+Đủ biến,Insufficient_Weight,Obesity_Type_I,0
+Đủ biến,Insufficient_Weight,Obesity_Type_II,0
+Đủ biến,Insufficient_Weight,Obesity_Type_III,0
+Đủ biến,Normal_Weight,Insufficient_Weight,4
+Đủ biến,Normal_Weight,Normal_Weight,50
+Đủ biến,Normal_Weight,Overweight_Level_I,3
+Đủ biến,Normal_Weight,Overweight_Level_II,0
+Đủ biến,Normal_Weight,Obesity_Type_I,0
+Đủ biến,Normal_Weight,Obesity_Type_II,0
+Đủ biến,Normal_Weight,Obesity_Type_III,0
+Đủ biến,Overweight_Level_I,Insufficient_Weight,0
+Đủ biến,Overweight_Level_I,Normal_Weight,7
+Đủ biến,Overweight_Level_I,Overweight_Level_I,46
+Đủ biến,Overweight_Level_I,Overweight_Level_II,1
+Đủ biến,Overweight_Level_I,Obesity_Type_I,1
+Đủ biến,Overweight_Level_I,Obesity_Type_II,0
+Đủ biến,Overweight_Level_I,Obesity_Type_III,0
+Đủ biến,Overweight_Level_II,Insufficient_Weight,0
+Đủ biến,Overweight_Level_II,Normal_Weight,0
+Đủ biến,Overweight_Level_II,Overweight_Level_I,0
+Đủ biến,Overweight_Level_II,Overweight_Level_II,57
+Đủ biến,Overweight_Level_II,Obesity_Type_I,1
+Đủ biến,Overweight_Level_II,Obesity_Type_II,0
+Đủ biến,Overweight_Level_II,Obesity_Type_III,0
+Đủ biến,Obesity_Type_I,Insufficient_Weight,0
+Đủ biến,Obesity_Type_I,Normal_Weight,0
+Đủ biến,Obesity_Type_I,Overweight_Level_I,0
+Đủ biến,Obesity_Type_I,Overweight_Level_II,2
+Đủ biến,Obesity_Type_I,Obesity_Type_I,68
+Đủ biến,Obesity_Type_I,Obesity_Type_II,0
+Đủ biến,Obesity_Type_I,Obesity_Type_III,0
+Đủ biến,Obesity_Type_II,Insufficient_Weight,0
+Đủ biến,Obesity_Type_II,Normal_Weight,0
+Đủ biến,Obesity_Type_II,Overweight_Level_I,0
+Đủ biến,Obesity_Type_II,Overweight_Level_II,0
+Đủ biến,Obesity_Type_II,Obesity_Type_I,0
+Đủ biến,Obesity_Type_II,Obesity_Type_II,60
+Đủ biến,Obesity_Type_II,Obesity_Type_III,0
+Đủ biến,Obesity_Type_III,Insufficient_Weight,0
+Đủ biến,Obesity_Type_III,Normal_Weight,0
+Đủ biến,Obesity_Type_III,Overweight_Level_I,0
+Đủ biến,Obesity_Type_III,Overweight_Level_II,0
+Đủ biến,Obesity_Type_III,Obesity_Type_I,0
+Đủ biến,Obesity_Type_III,Obesity_Type_II,1
+Đủ biến,Obesity_Type_III,Obesity_Type_III,64
+Bỏ Height và Weight,Insufficient_Weight,Insufficient_Weight,49
+Bỏ Height và Weight,Insufficient_Weight,Normal_Weight,3
+Bỏ Height và Weight,Insufficient_Weight,Overweight_Level_I,1
+Bỏ Height và Weight,Insufficient_Weight,Overweight_Level_II,0
+Bỏ Height và Weight,Insufficient_Weight,Obesity_Type_I,0
+Bỏ Height và Weight,Insufficient_Weight,Obesity_Type_II,0
+Bỏ Height và Weight,Insufficient_Weight,Obesity_Type_III,0
+Bỏ Height và Weight,Normal_Weight,Insufficient_Weight,5
+Bỏ Height và Weight,Normal_Weight,Normal_Weight,37
+Bỏ Height và Weight,Normal_Weight,Overweight_Level_I,6
+Bỏ Height và Weight,Normal_Weight,Overweight_Level_II,5
+Bỏ Height và Weight,Normal_Weight,Obesity_Type_I,4
+Bỏ Height và Weight,Normal_Weight,Obesity_Type_II,0
+Bỏ Height và Weight,Normal_Weight,Obesity_Type_III,0
+Bỏ Height và Weight,Overweight_Level_I,Insufficient_Weight,1
+Bỏ Height và Weight,Overweight_Level_I,Normal_Weight,14
+Bỏ Height và Weight,Overweight_Level_I,Overweight_Level_I,32
+Bỏ Height và Weight,Overweight_Level_I,Overweight_Level_II,1
+Bỏ Height và Weight,Overweight_Level_I,Obesity_Type_I,5
+Bỏ Height và Weight,Overweight_Level_I,Obesity_Type_II,2
+Bỏ Height và Weight,Overweight_Level_I,Obesity_Type_III,0
+Bỏ Height và Weight,Overweight_Level_II,Insufficient_Weight,1
+Bỏ Height và Weight,Overweight_Level_II,Normal_Weight,8
+Bỏ Height và Weight,Overweight_Level_II,Overweight_Level_I,3
+Bỏ Height và Weight,Overweight_Level_II,Overweight_Level_II,37
+Bỏ Height và Weight,Overweight_Level_II,Obesity_Type_I,5
+Bỏ Height và Weight,Overweight_Level_II,Obesity_Type_II,3
+Bỏ Height và Weight,Overweight_Level_II,Obesity_Type_III,1
+Bỏ Height và Weight,Obesity_Type_I,Insufficient_Weight,0
+Bỏ Height và Weight,Obesity_Type_I,Normal_Weight,3
+Bỏ Height và Weight,Obesity_Type_I,Overweight_Level_I,5
+Bỏ Height và Weight,Obesity_Type_I,Overweight_Level_II,4
+Bỏ Height và Weight,Obesity_Type_I,Obesity_Type_I,53
+Bỏ Height và Weight,Obesity_Type_I,Obesity_Type_II,5
+Bỏ Height và Weight,Obesity_Type_I,Obesity_Type_III,0
+Bỏ Height và Weight,Obesity_Type_II,Insufficient_Weight,0
+Bỏ Height và Weight,Obesity_Type_II,Normal_Weight,2
+Bỏ Height và Weight,Obesity_Type_II,Overweight_Level_I,1
+Bỏ Height và Weight,Obesity_Type_II,Overweight_Level_II,0
+Bỏ Height và Weight,Obesity_Type_II,Obesity_Type_I,1
+Bỏ Height và Weight,Obesity_Type_II,Obesity_Type_II,56
+Bỏ Height và Weight,Obesity_Type_II,Obesity_Type_III,0
+Bỏ Height và Weight,Obesity_Type_III,Insufficient_Weight,0
+Bỏ Height và Weight,Obesity_Type_III,Normal_Weight,1
+Bỏ Height và Weight,Obesity_Type_III,Overweight_Level_I,0
+Bỏ Height và Weight,Obesity_Type_III,Overweight_Level_II,0
+Bỏ Height và Weight,Obesity_Type_III,Obesity_Type_I,0
+Bỏ Height và Weight,Obesity_Type_III,Obesity_Type_II,0
+Bỏ Height và Weight,Obesity_Type_III,Obesity_Type_III,64

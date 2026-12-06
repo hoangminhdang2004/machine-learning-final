@@ -1,0 +1,18 @@
+column,dtype,missing,unique,values
+Gender,str,0,2,"Female, Male"
+Age,float64,0,1402,
+Height,float64,0,1574,
+Weight,float64,0,1525,
+family_history_with_overweight,str,0,2,"no, yes"
+FAVC,str,0,2,"no, yes"
+FCVC,float64,0,810,
+NCP,float64,0,635,
+CAEC,str,0,4,"Always, Frequently, Sometimes, no"
+SMOKE,str,0,2,"no, yes"
+CH2O,float64,0,1268,
+SCC,str,0,2,"no, yes"
+FAF,float64,0,1190,
+TUE,float64,0,1129,
+CALC,str,0,4,"Always, Frequently, Sometimes, no"
+MTRANS,str,0,5,"Automobile, Bike, Motorbike, Public_Transportation, Walking"
+NObeyesdad,str,0,7,"Insufficient_Weight, Normal_Weight, Obesity_Type_I, Obesity_Type_II, Obesity_Type_III, Overweight_Level_I, Overweight_Level_II"

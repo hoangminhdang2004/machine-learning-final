@@ -1,0 +1,13 @@
+\section{KẾT LUẬN VÀ HƯỚNG PHÁT TRIỂN}
+
+\subsection{Kết luận}
+
+Dự án hoàn thành các mục tiêu từ khám phá và tiền xử lý đến đánh giá các mô hình, hồi quy điểm quyết định và loại bỏ đặc trưng. LDA hỗ trợ mô hình dựa vào khoảng cách; SVM trên đặc trưng gốc dẫn đầu trên tập xác thực. Phân cụm phản ánh một phần nhãn, còn hồi quy KNN tái tạo tốt điểm SVM trong phạm vi dữ liệu đã đánh giá.
+
+Phép loại bỏ chiều cao và cân nặng cho thấy kết quả của mô hình đầy đủ chịu ảnh hưởng rõ rệt từ các đại lượng có liên quan trực tiếp đến quy tắc gán nhãn. Cách trình bày phù hợp là báo cáo đồng thời hai điều kiện đầu vào, xác định rõ vai trò của tập xác thực và giữ riêng câu hỏi về khả năng áp dụng trên dữ liệu người dùng thật.
+
+\subsection{Hướng phát triển}
+
+Bước ưu tiên là thu thập hoặc giữ riêng một tập kiểm thử thực, có thông tin nguồn mẫu và độc lập với việc chọn mô hình. Với dữ liệu đang có, CV lồng nhau có thể giúp ước lượng hiệu năng sau lựa chọn cấu hình, dù không khắc phục được hạn chế về nguồn gốc tổng hợp. Trên bộ dữ liệu có thông tin truy vết, nên chia tập trước khi sinh mẫu và chỉ áp dụng lấy mẫu tăng cường trong phần huấn luyện của mỗi nếp gấp.
+
+Các nghiên cứu tiếp theo có thể so sánh những nhóm biến định trước, điều chỉnh riêng mô hình không dùng hai đại lượng nhân trắc và kiểm tra độ ổn định qua nhiều phép chia. Với SVM tạo điểm, nên đưa quyết định số chiều hoàn toàn vào quy trình nội bộ. Phân tích độ nhạy theo biến và sai số theo lớp trên dữ liệu độc lập có thể làm rõ tín hiệu mô hình sử dụng, với điều kiện kết quả vẫn được diễn giải như quan hệ dự đoán.

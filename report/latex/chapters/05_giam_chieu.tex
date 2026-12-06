@@ -1,0 +1,44 @@
+\section{GIẢM CHIỀU DỮ LIỆU}
+
+\subsection{Thực nghiệm PCA}
+
+Trên ma trận huấn luyện đã mã hóa của tỷ lệ 60:40, PCA dùng trị riêng để chọn mức tối thiểu 90\% phương sai tích lũy. Bảng~\ref{tab:pca} trình bày bốn mức trong khi Hình~\ref{fig:pca} cho thấy phương sai riêng của mỗi thành phần. Hai trục đầu giải thích khoảng một phần ba phương sai; mười thành phần là mức đầu tiên vượt ngưỡng. Thử nghiệm phân loại áp dụng lại cùng quy tắc trong từng nếp gấp.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=13.1cm]{figures/pca_explained_variance.png}
+\caption{Phương sai riêng và tích lũy của PCA trên tập huấn luyện 60:40}
+\label{fig:pca}
+\end{figure}
+
+\begin{table}[!htbp]
+\centering
+\caption{Phương sai huấn luyện do các cấu hình PCA giữ lại}
+\label{tab:pca}
+\reporttablesize
+\begin{tabular}{>{\raggedright\arraybackslash}p{\dimexpr 0.31\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.37\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.32\linewidth-2\tabcolsep\relax}}
+\toprule
+\textbf{Số thành phần} & \textbf{Phương sai tích lũy} & \textbf{Đạt ngưỡng 90\%} \\
+\midrule
+2 & 35,12\% & Không \\
+6 & 73,73\% & Không \\
+10 & 91,00\% & Có \\
+15 & 98,11\% & Không \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Thực nghiệm LDA}
+
+Với bảy lớp và 31 chiều đầu vào, trần đại số là sáu hướng. LDA học từ X và nhãn huấn luyện, sau đó chiếu các mẫu xác thực mà không sử dụng nhãn của chúng. Trong Hình~\ref{fig:projections}, nhãn xác thực chỉ quyết định màu điểm. Hai trục LDA đầu làm lớp Obesity\_Type\_III nổi bật hơn theo chiều LD1; một số mức gần nhau vẫn chồng lấn đáng kể.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=15.4cm]{figures/reduction_validation_projections.png}
+\caption{Hai trục đầu của PCA và LDA trên cùng tập xác thực}
+\label{fig:projections}
+\end{figure}
+
+\subsection{So sánh PCA và LDA}
+
+Ở phép chia 60:40, ba biểu diễn có lần lượt 31, 10 và 6 chiều. Biểu diễn gốc giữ đầy đủ các cột đã mã hóa. PCA nén cấu trúc phương sai chung, trong khi LDA dành số chiều hạn chế cho tín hiệu phân biệt lớp. Hình chiếu hai chiều hữu ích để quan sát, nhưng bỏ qua các trục còn lại và không trực tiếp đo sai số của bất kỳ bộ phân loại nào. Tác động của biểu diễn được kiểm tra bằng dự đoán trên cùng tập xác thực ở chương phân loại.
